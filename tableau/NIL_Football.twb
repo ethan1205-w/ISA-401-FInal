@@ -70,9 +70,9 @@
       <column datatype="real" name="[recruiting_score]" role="measure" type="quantitative" caption="Recruiting Score" />
       <column datatype="integer" name="[recruits]" role="measure" type="quantitative" caption="Recruits" />
       <column datatype="real" name="[cost_per_win]" role="measure" type="quantitative" caption="Cost Per Win" />
-      <column datatype="real" name="[wins_per_million]" role="measure" type="quantitative" caption="Wins Per Million" />
+      <column datatype="real" name="[wins_per_million]" role="measure" type="quantitative" caption="Wins per $1M of Estimated Funding" />
       <column datatype="integer" name="[performance_rank]" role="measure" type="quantitative" caption="Performance Rank" />
-      <column datatype="integer" name="[funding_rank_minus_performance_rank]" role="measure" type="quantitative" caption="Funding Rank Minus Performance Rank" />
+      <column datatype="integer" name="[funding_rank_minus_performance_rank]" role="measure" type="quantitative" caption="Funding Rank minus Win Rate Rank" />
       <column datatype="string" name="[school_label]" role="dimension" type="nominal" caption="School Label" />
       <column datatype="string" name="[mascot]" role="dimension" type="nominal" caption="Mascot" />
     </datasource>
@@ -173,7 +173,7 @@
       <layout-options>
         <title>
           <formatted-text>
-            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Wins per million by program</run>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Wins per $1M of estimated funding</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -183,7 +183,7 @@
             <datasource caption="2025 Football" name="textscan.nil2025" />
           </datasources>
           <datasource-dependencies datasource="textscan.nil2025">
-            <column datatype="real" name="[wins_per_million]" role="measure" type="quantitative" caption="Wins Per Million" />
+            <column datatype="real" name="[wins_per_million]" role="measure" type="quantitative" caption="Wins per $1M of Estimated Funding" default-format="n0.000" />
             <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
             <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
             <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
@@ -205,7 +205,9 @@
             <mark class="Bar" />
             <encodings>
               <color column="[textscan.nil2025].[none:conference:nk]" />
+              <text column="[textscan.nil2025].[avg:wins_per_million:qk]" />
             </encodings>
+            <style><style-rule element="mark"><format attr="mark-labels-show" value="true" /></style-rule></style>
           </pane>
         </panes>
         <rows>[textscan.nil2025].[none:team:nk]</rows>
@@ -436,7 +438,7 @@
       <layout-options>
         <title>
           <formatted-text>
-            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Performance relative to funding rank</run>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Win-rate rank relative to funding rank</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -448,7 +450,7 @@
           <datasource-dependencies datasource="textscan.nil2025">
             <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
             <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
-            <column datatype="integer" name="[funding_rank_minus_performance_rank]" role="measure" type="quantitative" caption="Funding Rank Minus Performance Rank" />
+            <column datatype="integer" name="[funding_rank_minus_performance_rank]" role="measure" type="quantitative" caption="Funding Rank minus Win Rate Rank" />
             <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
             <column-instance column="[funding_rank_minus_performance_rank]" derivation="Avg" name="[avg:funding_rank_minus_performance_rank:qk]" pivot="key" type="quantitative" />
             <column-instance column="[team]" derivation="None" name="[none:team:nk]" pivot="key" type="nominal" />
@@ -468,7 +470,9 @@
             <mark class="Bar" />
             <encodings>
               <color column="[textscan.nil2025].[none:conference:nk]" />
+              <text column="[textscan.nil2025].[avg:funding_rank_minus_performance_rank:qk]" />
             </encodings>
+            <style><style-rule element="mark"><format attr="mark-labels-show" value="true" /></style-rule></style>
           </pane>
         </panes>
         <rows>[textscan.nil2025].[none:team:nk]</rows>
@@ -660,13 +664,20 @@ Estimated collective funding potential, not actual NIL expenditures. Selected sa
         <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
           <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
             <formatted-text>
-              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">02 | Funding efficiency
+              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">Which Programs Get the Most Wins per Dollar?
 </run>
-              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">Estimated funding potential is not actual spending. Ratios are descriptive, not financial returns.</run>
+              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">Funding efficiency and relative performance | 25 selected programs, 2025</run>
             </formatted-text>
           </zone>
-          <zone id="3" name="Wins per million by program" x="1500" y="13000" w="48500" h="85000" />
-          <zone id="4" name="Performance relative to funding rank" x="51500" y="13000" w="47000" h="85000" />
+          <zone id="3" name="Wins per million by program" x="1500" y="18000" w="48500" h="71000" />
+          <zone id="4" name="Performance relative to funding rank" x="51500" y="18000" w="47000" h="71000" />
+          <zone id="5" type-v2="text" x="1500" y="12500" w="97000" h="4500">
+            <formatted-text><run fontname="Tableau Medium" fontsize="11" fontcolor="#E94B50">● SEC   </run><run fontname="Tableau Medium" fontsize="11" fontcolor="#F28E00">● Big Ten   </run><run fontname="Tableau Medium" fontsize="11" fontcolor="#3678A8">● ACC</run><run fontname="Tableau Book" fontsize="11" fontcolor="#516577">      Rank difference: positive = better win-rate rank; negative = worse.</run></formatted-text>
+          </zone>
+          <zone id="6" type-v2="text" x="1500" y="90000" w="97000" h="9500">
+            <formatted-text><run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Key takeaway: Oregon leads with 1.038 wins per $1M and a win-rate rank 16 places better than its funding rank. Florida trails its funding rank by 14 places.</run><run fontname="Tableau Book" fontsize="10" fontcolor="#516577">
+Estimated collective funding potential, not actual spending. Ratios are descriptive, not financial returns; tied win rates share a rank.</run></formatted-text>
+          </zone>
         </zone>
       </zones>
 
