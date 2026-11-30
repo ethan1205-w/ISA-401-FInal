@@ -627,7 +627,7 @@
           <zone id="7" name="Average win rate" x="67500" y="13000" w="31000" h="11500" />
         </zone>
       </zones>
-      <devicelayouts />
+
     </dashboard>
     <dashboard name="02 | Funding efficiency">
       <style />
@@ -646,7 +646,7 @@
           <zone id="4" name="Performance relative to funding rank" x="51500" y="13000" w="47000" h="85000" />
         </zone>
       </zones>
-      <devicelayouts />
+
     </dashboard>
     <dashboard name="03 | Conference comparison">
       <style />
@@ -665,7 +665,7 @@
           <zone id="4" name="Average win rate by conference" x="51000" y="15000" w="47500" h="80000" />
         </zone>
       </zones>
-      <devicelayouts />
+
     </dashboard>
     <dashboard name="04 | Funding and talent">
       <style />
@@ -684,7 +684,7 @@
           <zone id="4" name="Funding versus recruiting score" x="51000" y="15000" w="47500" h="80000" />
         </zone>
       </zones>
-      <devicelayouts />
+
     </dashboard>
     <dashboard name="05 | Does funding predict improvement?">
       <style />
@@ -702,7 +702,7 @@
           <zone id="3" name="Funding versus improvement" x="1500" y="15000" w="97000" h="80000" />
         </zone>
       </zones>
-      <devicelayouts />
+
     </dashboard>
   </dashboards>
   <windows saved-dpi-scale-factor="1.0" source-height="900">
@@ -718,10 +718,10 @@
 <window class="worksheet" name="Total funding ($M)"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
 <window class="worksheet" name="Average funding ($M)"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
 <window class="worksheet" name="Average win rate"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
-<window class="dashboard" name="01 | Does money buy wins?"><viewpoints><viewpoint name="Estimated funding by program"><zoom type="entire-view" /></viewpoint><viewpoint name="Funding versus winning"><zoom type="entire-view" /></viewpoint><viewpoint name="Total funding ($M)"><zoom type="entire-view" /></viewpoint><viewpoint name="Average funding ($M)"><zoom type="entire-view" /></viewpoint><viewpoint name="Average win rate"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview active="false" /></window>
-<window class="dashboard" name="02 | Funding efficiency"><viewpoints><viewpoint name="Wins per million by program"><zoom type="entire-view" /></viewpoint><viewpoint name="Performance relative to funding rank"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview active="false" /></window>
-<window class="dashboard" name="03 | Conference comparison"><viewpoints><viewpoint name="Average funding by conference"><zoom type="entire-view" /></viewpoint><viewpoint name="Average win rate by conference"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview active="false" /></window>
-<window class="dashboard" name="04 | Funding and talent"><viewpoints><viewpoint name="Funding versus roster talent"><zoom type="entire-view" /></viewpoint><viewpoint name="Funding versus recruiting score"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview active="false" /></window>
-<window class="dashboard" name="05 | Does funding predict improvement?"><viewpoints><viewpoint name="Funding versus improvement"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview active="false" /></window>
+<window class="dashboard" name="01 | Does money buy wins?"><viewpoints><viewpoint name="Estimated funding by program"><zoom type="entire-view" /></viewpoint><viewpoint name="Funding versus winning"><zoom type="entire-view" /></viewpoint><viewpoint name="Total funding ($M)"><zoom type="entire-view" /></viewpoint><viewpoint name="Average funding ($M)"><zoom type="entire-view" /></viewpoint><viewpoint name="Average win rate"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview /></window>
+<window class="dashboard" name="02 | Funding efficiency"><viewpoints><viewpoint name="Wins per million by program"><zoom type="entire-view" /></viewpoint><viewpoint name="Performance relative to funding rank"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview /></window>
+<window class="dashboard" name="03 | Conference comparison"><viewpoints><viewpoint name="Average funding by conference"><zoom type="entire-view" /></viewpoint><viewpoint name="Average win rate by conference"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview /></window>
+<window class="dashboard" name="04 | Funding and talent"><viewpoints><viewpoint name="Funding versus roster talent"><zoom type="entire-view" /></viewpoint><viewpoint name="Funding versus recruiting score"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview /></window>
+<window class="dashboard" name="05 | Does funding predict improvement?"><viewpoints><viewpoint name="Funding versus improvement"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview /></window>
 </windows>
 </workbook>
