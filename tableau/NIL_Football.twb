@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<workbook original-version="18.1" version="18.1" source-platform="mac" xmlns:user="http://www.tableausoftware.com/xml/user">
+<workbook source-build="2025.3.3 (20253.26.0206.0336)" original-version="18.1" version="18.1" source-platform="mac" xmlns:user="http://www.tableausoftware.com/xml/user">
   <preferences />
   <datasources>
     <datasource caption="2025 Football" inline="true" name="textscan.nil2025" version="18.1">
@@ -99,7 +99,6 @@
             <column-instance column="[funding_millions]" derivation="Sum" name="[sum:funding_millions:qk]" pivot="key" type="quantitative" />
             <column-instance column="[team]" derivation="None" name="[none:team:nk]" pivot="key" type="nominal" />
           </datasource-dependencies>
-          <computed-sort column="[textscan.nil2025].[none:team:nk]" direction="DESC" using="[textscan.nil2025].[sum:funding_millions:qk]" />
           <aggregation value="true" />
         </view>
         <style>
@@ -121,7 +120,6 @@
         <rows>[textscan.nil2025].[none:team:nk]</rows>
         <cols>[textscan.nil2025].[sum:funding_millions:qk]</cols>
       </table>
-      <simple-id uuid="{D454C141-1ABC-47DE-99E7-EA88AB3AAEB5}" />
     </worksheet>
     <worksheet name="Funding versus winning">
       <layout-options>
@@ -168,7 +166,6 @@
         <rows>[textscan.nil2025].[avg:win_pct:qk]</rows>
         <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
       </table>
-      <simple-id uuid="{2FD36479-4074-47C1-9111-3778182B2F8F}" />
     </worksheet>
     <worksheet name="Wins per million by program">
       <layout-options>
@@ -191,7 +188,6 @@
             <column-instance column="[team]" derivation="None" name="[none:team:nk]" pivot="key" type="nominal" />
             <column-instance column="[wins_per_million]" derivation="Avg" name="[avg:wins_per_million:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
-          <computed-sort column="[textscan.nil2025].[none:team:nk]" direction="DESC" using="[textscan.nil2025].[avg:wins_per_million:qk]" />
           <aggregation value="true" />
         </view>
         <style>
@@ -213,7 +209,6 @@
         <rows>[textscan.nil2025].[none:team:nk]</rows>
         <cols>[textscan.nil2025].[avg:wins_per_million:qk]</cols>
       </table>
-      <simple-id uuid="{64022EA4-1212-4B4D-A4B5-A0A17353AF26}" />
     </worksheet>
     <worksheet name="Average funding by conference">
       <layout-options>
@@ -234,7 +229,6 @@
             <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
             <column-instance column="[funding_millions]" derivation="Avg" name="[avg:funding_millions:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
-          <computed-sort column="[textscan.nil2025].[none:conference:nk]" direction="DESC" using="[textscan.nil2025].[avg:funding_millions:qk]" />
           <aggregation value="true" />
         </view>
         <style>
@@ -256,7 +250,6 @@
         <rows>[textscan.nil2025].[none:conference:nk]</rows>
         <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
       </table>
-      <simple-id uuid="{AB306EE6-93C5-4627-B2F6-170503D0C4C7}" />
     </worksheet>
     <worksheet name="Average win rate by conference">
       <layout-options>
@@ -277,7 +270,6 @@
             <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
             <column-instance column="[win_pct]" derivation="Avg" name="[avg:win_pct:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
-          <computed-sort column="[textscan.nil2025].[none:conference:nk]" direction="DESC" using="[textscan.nil2025].[avg:win_pct:qk]" />
           <aggregation value="true" />
         </view>
         <style>
@@ -299,7 +291,6 @@
         <rows>[textscan.nil2025].[none:conference:nk]</rows>
         <cols>[textscan.nil2025].[avg:win_pct:qk]</cols>
       </table>
-      <simple-id uuid="{0D4CBD24-326E-4DF5-819B-0F4E4D8276F6}" />
     </worksheet>
     <worksheet name="Funding versus roster talent">
       <layout-options>
@@ -346,7 +337,6 @@
         <rows>[textscan.nil2025].[avg:team_talent:qk]</rows>
         <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
       </table>
-      <simple-id uuid="{0F9AC55F-30B3-4907-835C-627A03F4369D}" />
     </worksheet>
     <worksheet name="Funding versus recruiting score">
       <layout-options>
@@ -393,7 +383,6 @@
         <rows>[textscan.nil2025].[avg:recruiting_score:qk]</rows>
         <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
       </table>
-      <simple-id uuid="{47A5A6F8-1469-4AAF-A789-7E2DF3BDAB2D}" />
     </worksheet>
     <worksheet name="Funding versus improvement">
       <layout-options>
@@ -440,7 +429,6 @@
         <rows>[textscan.nil2025].[avg:win_pct_change:qk]</rows>
         <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
       </table>
-      <simple-id uuid="{E2D2E645-EB11-409D-BF91-6DC5C42477A9}" />
     </worksheet>
     <worksheet name="Performance relative to funding rank">
       <layout-options>
@@ -463,7 +451,6 @@
             <column-instance column="[funding_rank_minus_performance_rank]" derivation="Avg" name="[avg:funding_rank_minus_performance_rank:qk]" pivot="key" type="quantitative" />
             <column-instance column="[team]" derivation="None" name="[none:team:nk]" pivot="key" type="nominal" />
           </datasource-dependencies>
-          <computed-sort column="[textscan.nil2025].[none:team:nk]" direction="DESC" using="[textscan.nil2025].[avg:funding_rank_minus_performance_rank:qk]" />
           <aggregation value="true" />
         </view>
         <style>
@@ -485,7 +472,6 @@
         <rows>[textscan.nil2025].[none:team:nk]</rows>
         <cols>[textscan.nil2025].[avg:funding_rank_minus_performance_rank:qk]</cols>
       </table>
-      <simple-id uuid="{D15D24B3-489B-4B46-A580-AE93CFDE9967}" />
     </worksheet>
     <worksheet name="Total funding ($M)">
       <layout-options>
@@ -530,7 +516,6 @@
         <rows />
         <cols />
       </table>
-      <simple-id uuid="{D75D76E6-A21E-4A00-9AAB-E1C9E4A22473}" />
     </worksheet>
     <worksheet name="Average funding ($M)">
       <layout-options>
@@ -575,7 +560,6 @@
         <rows />
         <cols />
       </table>
-      <simple-id uuid="{1D899057-C7FC-459A-B5AC-A64E28BD6712}" />
     </worksheet>
     <worksheet name="Average win rate">
       <layout-options>
@@ -620,20 +604,20 @@
         <rows />
         <cols />
       </table>
-      <simple-id uuid="{21C20779-0151-4659-8908-86201C928852}" />
     </worksheet>
   </worksheets>
   <dashboards>
     <dashboard name="01 | Does money buy wins?">
       <style />
       <size maxwidth="1300" maxheight="900" minwidth="1300" minheight="900" />
+      <datasources><datasource caption="2025 Football" name="textscan.nil2025" /></datasources>
       <zones>
         <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
           <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
             <formatted-text>
               <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">01 | Does money buy wins?
 </run>
-              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">ISA 401 • Fall 2026 • Team [number] • Ethan Williams and [teammates] | 25 selected programs, 2025</run>
+              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">ISA 401 • Fall 2026 • Team 20 • Ethan Williams and Ryan Chaney | 25 selected programs, 2025</run>
             </formatted-text>
           </zone>
           <zone id="3" name="Estimated funding by program" x="1500" y="26000" w="47000" h="72500" />
@@ -643,11 +627,12 @@
           <zone id="7" name="Average win rate" x="67500" y="13000" w="31000" h="11500" />
         </zone>
       </zones>
-      <simple-id uuid="{760C87BD-4041-4941-BD6E-F9B5653B96A8}" />
+      <devicelayouts />
     </dashboard>
     <dashboard name="02 | Funding efficiency">
       <style />
       <size maxwidth="1300" maxheight="900" minwidth="1300" minheight="900" />
+      <datasources><datasource caption="2025 Football" name="textscan.nil2025" /></datasources>
       <zones>
         <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
           <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
@@ -661,11 +646,12 @@
           <zone id="4" name="Performance relative to funding rank" x="51500" y="13000" w="47000" h="85000" />
         </zone>
       </zones>
-      <simple-id uuid="{CB842242-C269-46B4-B5A3-2BFBE8D240AC}" />
+      <devicelayouts />
     </dashboard>
     <dashboard name="03 | Conference comparison">
       <style />
       <size maxwidth="1300" maxheight="900" minwidth="1300" minheight="900" />
+      <datasources><datasource caption="2025 Football" name="textscan.nil2025" /></datasources>
       <zones>
         <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
           <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
@@ -679,11 +665,12 @@
           <zone id="4" name="Average win rate by conference" x="51000" y="15000" w="47500" h="80000" />
         </zone>
       </zones>
-      <simple-id uuid="{36B62B42-1237-41DA-B947-523AA7E1DA23}" />
+      <devicelayouts />
     </dashboard>
     <dashboard name="04 | Funding and talent">
       <style />
       <size maxwidth="1300" maxheight="900" minwidth="1300" minheight="900" />
+      <datasources><datasource caption="2025 Football" name="textscan.nil2025" /></datasources>
       <zones>
         <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
           <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
@@ -697,11 +684,12 @@
           <zone id="4" name="Funding versus recruiting score" x="51000" y="15000" w="47500" h="80000" />
         </zone>
       </zones>
-      <simple-id uuid="{C205AB11-167D-46E5-85AF-FA8DF6314B34}" />
+      <devicelayouts />
     </dashboard>
     <dashboard name="05 | Does funding predict improvement?">
       <style />
       <size maxwidth="1300" maxheight="900" minwidth="1300" minheight="900" />
+      <datasources><datasource caption="2025 Football" name="textscan.nil2025" /></datasources>
       <zones>
         <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
           <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
@@ -714,50 +702,26 @@
           <zone id="3" name="Funding versus improvement" x="1500" y="15000" w="97000" h="80000" />
         </zone>
       </zones>
-      <simple-id uuid="{C4134510-AAAE-4967-98AE-FEA56352EEB0}" />
+      <devicelayouts />
     </dashboard>
   </dashboards>
   <windows saved-dpi-scale-factor="1.0" source-height="900">
-    <window class="worksheet" name="Estimated funding by program">
-      <viewpoints />
-    </window>
-    <window class="worksheet" name="Funding versus winning">
-      <viewpoints />
-    </window>
-    <window class="worksheet" name="Wins per million by program">
-      <viewpoints />
-    </window>
-    <window class="worksheet" name="Average funding by conference">
-      <viewpoints />
-    </window>
-    <window class="worksheet" name="Average win rate by conference">
-      <viewpoints />
-    </window>
-    <window class="worksheet" name="Funding versus roster talent">
-      <viewpoints />
-    </window>
-    <window class="worksheet" name="Funding versus recruiting score">
-      <viewpoints />
-    </window>
-    <window class="worksheet" name="Funding versus improvement">
-      <viewpoints />
-    </window>
-    <window class="worksheet" name="Performance relative to funding rank">
-      <viewpoints />
-    </window>
-    <window class="worksheet" name="Total funding ($M)">
-      <viewpoints />
-    </window>
-    <window class="worksheet" name="Average funding ($M)">
-      <viewpoints />
-    </window>
-    <window class="worksheet" name="Average win rate">
-      <viewpoints />
-    </window>
-    <window class="dashboard" name="01 | Does money buy wins?" />
-    <window class="dashboard" name="02 | Funding efficiency" />
-    <window class="dashboard" name="03 | Conference comparison" />
-    <window class="dashboard" name="04 | Funding and talent" />
-    <window class="dashboard" name="05 | Does funding predict improvement?" />
-  </windows>
+<window class="worksheet" name="Estimated funding by program"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
+<window class="worksheet" name="Funding versus winning"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
+<window class="worksheet" name="Wins per million by program"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
+<window class="worksheet" name="Average funding by conference"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
+<window class="worksheet" name="Average win rate by conference"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
+<window class="worksheet" name="Funding versus roster talent"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
+<window class="worksheet" name="Funding versus recruiting score"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
+<window class="worksheet" name="Funding versus improvement"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
+<window class="worksheet" name="Performance relative to funding rank"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
+<window class="worksheet" name="Total funding ($M)"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
+<window class="worksheet" name="Average funding ($M)"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
+<window class="worksheet" name="Average win rate"><cards><edge name="left"><strip size="160"><card type="pages" /><card type="filters" /><card type="marks" /></strip></edge><edge name="top"><strip size="2147483647"><card type="columns" /></strip><strip size="2147483647"><card type="rows" /></strip><strip size="31"><card type="title" /></strip></edge></cards><viewpoint><zoom type="entire-view" /></viewpoint></window>
+<window class="dashboard" name="01 | Does money buy wins?"><viewpoints><viewpoint name="Estimated funding by program"><zoom type="entire-view" /></viewpoint><viewpoint name="Funding versus winning"><zoom type="entire-view" /></viewpoint><viewpoint name="Total funding ($M)"><zoom type="entire-view" /></viewpoint><viewpoint name="Average funding ($M)"><zoom type="entire-view" /></viewpoint><viewpoint name="Average win rate"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview active="false" /></window>
+<window class="dashboard" name="02 | Funding efficiency"><viewpoints><viewpoint name="Wins per million by program"><zoom type="entire-view" /></viewpoint><viewpoint name="Performance relative to funding rank"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview active="false" /></window>
+<window class="dashboard" name="03 | Conference comparison"><viewpoints><viewpoint name="Average funding by conference"><zoom type="entire-view" /></viewpoint><viewpoint name="Average win rate by conference"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview active="false" /></window>
+<window class="dashboard" name="04 | Funding and talent"><viewpoints><viewpoint name="Funding versus roster talent"><zoom type="entire-view" /></viewpoint><viewpoint name="Funding versus recruiting score"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview active="false" /></window>
+<window class="dashboard" name="05 | Does funding predict improvement?"><viewpoints><viewpoint name="Funding versus improvement"><zoom type="entire-view" /></viewpoint></viewpoints><active id="-1" /><device-preview active="false" /></window>
+</windows>
 </workbook>
