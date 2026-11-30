@@ -1,23 +1,284 @@
 ---
-title: "02 Clean and Transform"
+title: "02 Clean and Transform — NIL and College Football"
 output:
   html_document:
     toc: true
     code_folding: show
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+## Setup
+
+This stage reads the files produced by 01_acquire.Rmd without modifying them.
+The financial variable is estimated collective funding potential, not actual NIL payments.
+
+```{r setup}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE)
+library(tidyverse)
+library(janitor)
+
+root <- if (file.exists("project.Rproj")) "." else ".."
+raw_dir <- file.path(root, "data", "raw")
+processed_dir <- file.path(root, "data", "processed")
+dir.create(processed_dir, recursive = TRUE, showWarnings = FALSE)
+
+require_columns <- function(x, cols, source) {
+  missing <- setdiff(cols, names(x))
+  if (length(missing)) {
+    stop(source, ": missing columns: ", paste(missing, collapse = ", "))
+  }
+  x
+}
+assert_unique <- function(x, keys, source) {
+  if (anyDuplicated(x[keys])) stop(source, ": duplicate keys; investigate.")
+  if (any(!complete.cases(x[keys]))) stop(source, ": missing keys; investigate.")
+  invisible(x)
+}
 ```
 
 ## Read the raw data
 
-Read from `../data/raw/`.
+```{r read}
+nil_raw <- read_csv(file.path(raw_dir, "nil_collective_2025.csv"),
+                    show_col_types = FALSE) |> clean_names()
+games_2024 <- readRDS(file.path(raw_dir, "cfbd_games_2024.rds")) |>
+  as_tibble() |> clean_names()
+games_2025 <- readRDS(file.path(raw_dir, "cfbd_games_2025.rds")) |>
+  as_tibble() |> clean_names()
+teams_raw <- readRDS(file.path(raw_dir, "cfbd_teams_2025.rds")) |>
+  as_tibble() |> clean_names()
+talent_raw <- readRDS(file.path(raw_dir, "cfbd_talent_2025.rds")) |>
+  as_tibble() |> clean_names()
+recruit_raw <- read_csv(file.path(raw_dir, "recruiting_2025.csv"),
+                        show_col_types = FALSE) |> clean_names()
+```
 
-## Clean each source
+## Clean school names and create a team reference
 
-Types, formats, missing values, duplicates.
+CFBD school names and IDs are the reference. Exact normalized school names
+are preferred; an exact school-plus-mascot match is the second choice.
+Explicit aliases handle common differences. Unmatched names are exported for
+review, not assigned using approximate guesses.
+
+```{r school-reference}
+normalize_school <- function(x) {
+  x |>
+    str_to_lower() |>
+    str_replace_all("&", " and ") |>
+    str_replace_all("[^a-z0-9]", "")
+}
+
+teams_clean <- teams_raw |>
+  require_columns(c("id", "school", "conference"), "FBS teams") |>
+  mutate(mascot = if ("mascot" %in% names(teams_raw)) mascot else NA_character_) |>
+  transmute(team_id = as.character(id), team = str_squish(school),
+            mascot = as.character(mascot), conference, season = 2025L) |>
+  distinct()
+assert_unique(teams_clean, "team_id", "FBS teams")
+
+reference <- bind_rows(
+  teams_clean |> transmute(team_id, key = normalize_school(team)),
+  teams_clean |> filter(!is.na(mascot), mascot != "") |>
+    transmute(team_id, key = normalize_school(paste(team, mascot)))
+) |> filter(!is.na(key), key != "") |> distinct()
+
+# Map aliases to canonical CFBD names only when the canonical team exists.
+aliases <- tribble(
+  ~alias, ~canonical,
+  "Miami (FL)", "Miami", "Miami Hurricanes", "Miami",
+  "Miami Florida", "Miami", "Miami (OH)", "Miami (OH)",
+  "Ohio State University", "Ohio State", "OSU Buckeyes", "Ohio State",
+  "Texas A&M", "Texas A&M", "Texas AM", "Texas A&M",
+  "Ole Miss", "Ole Miss", "Mississippi", "Ole Miss",
+  "LSU", "LSU", "Louisiana State", "LSU",
+  "USC", "USC", "Southern California", "USC",
+  "SMU", "SMU", "Southern Methodist", "SMU",
+  "TCU", "TCU", "Texas Christian", "TCU",
+  "UCLA", "UCLA", "Central Florida", "UCF",
+  "NC State", "NC State", "North Carolina State", "NC State",
+  "BYU", "BYU", "Brigham Young", "BYU",
+  "Pitt", "Pittsburgh", "Pittsburgh Panthers", "Pittsburgh",
+  "UConn", "Connecticut", "UMass", "Massachusetts",
+  "UTSA", "UTSA", "Louisiana Lafayette", "Louisiana",
+  "San Jose State", "San José State"
+) |>
+  mutate(key = normalize_school(alias), canonical_key = normalize_school(canonical)) |>
+  inner_join(teams_clean |> transmute(team_id, canonical_key = normalize_school(team)),
+             by = "canonical_key") |>
+  select(team_id, key)
+reference <- bind_rows(reference, aliases) |> distinct()
+ambiguous_keys <- reference |> count(key) |> filter(n > 1L)
+reference <- reference |> anti_join(ambiguous_keys, by = "key")
+
+match_team <- function(x) {
+  reference$team_id[match(normalize_school(x), reference$key)]
+}
+```
+
+## Clean estimated collective funding
+
+```{r funding}
+nil_clean <- nil_raw |>
+  require_columns(c("rank", "school_label", "estimated_collective_funding",
+                    "season", "spending_type", "source_url"), "NIL funding") |>
+  transmute(team_id = match_team(school_label),
+            school_label = str_squish(school_label),
+            season = as.integer(season),
+            funding_rank = as.integer(rank),
+            estimated_collective_funding = as.numeric(estimated_collective_funding),
+            spending_type, spending_source = source_url) |>
+  distinct()
+stopifnot(nrow(nil_clean) == 25L,
+          all(nil_clean$season == 2025L),
+          all(nil_clean$estimated_collective_funding > 0))
+```
+
+## Clean game data and calculate team performance
+
+Each completed, scored game becomes two team-game observations. Games against
+FCS opponents are retained when the FBS team appears in the API results.
+The API request was for regular-season games; conference championship games
+are excluded when a recognizable notes field identifies them. Any team with
+more than 12 games is flagged for review, rather than arbitrarily dropping games
+(Hawaii scheduling exemptions can also affect counts).
+
+```{r games}
+clean_games <- function(games, year) {
+  games <- require_columns(
+    games, c("id", "home_id", "away_id", "home_points", "away_points"),
+    paste("Games", year)
+  ) |> distinct()
+  assert_unique(games, "id", paste("Games", year))
+  if ("completed" %in% names(games)) {
+    games <- games |> filter(completed %in% TRUE)
+  }
+  if ("season_type" %in% names(games)) {
+    games <- games |> filter(str_to_lower(season_type) == "regular")
+  }
+  if ("notes" %in% names(games)) {
+    games <- games |>
+      filter(!str_detect(coalesce(as.character(notes), ""),
+                         regex("conference championship|(?:ACC|SEC|Big Ten|Big 12|AAC|MAC|Mountain West|Sun Belt|CUSA|Conference USA|Pac-12|American) championship|championship game",
+                               ignore_case = TRUE)))
+  }
+  games <- games |>
+    filter(!is.na(home_points), !is.na(away_points),
+           !is.na(home_id), !is.na(away_id))
+  stopifnot(all(games$home_points >= 0), all(games$away_points >= 0))
+  bind_rows(
+    games |> transmute(game_id = as.character(id), team_id = as.character(home_id),
+                       opponent_id = as.character(away_id), points_for = home_points,
+                       points_against = away_points, location = "home"),
+    games |> transmute(game_id = as.character(id), team_id = as.character(away_id),
+                       opponent_id = as.character(home_id), points_for = away_points,
+                       points_against = home_points, location = "away")
+  ) |>
+    mutate(season = year, win = as.integer(points_for > points_against),
+           loss = as.integer(points_for < points_against),
+           tie = as.integer(points_for == points_against))
+}
+
+team_games <- bind_rows(clean_games(games_2024, 2024L),
+                        clean_games(games_2025, 2025L)) |>
+  semi_join(teams_clean, by = "team_id")
+assert_unique(team_games, c("season", "game_id", "team_id"), "Team games")
+
+performance_clean <- team_games |>
+  group_by(team_id, season) |>
+  summarise(games_played = n(), wins = sum(win), losses = sum(loss),
+            ties = sum(tie), win_pct = wins / games_played,
+            points_per_game = mean(points_for),
+            points_allowed_per_game = mean(points_against),
+            point_differential = mean(points_for - points_against),
+            .groups = "drop")
+assert_unique(performance_clean, c("team_id", "season"), "Performance")
+
+game_count_review <- performance_clean |>
+  filter(games_played != 12L | ties > 0L) |>
+  left_join(teams_clean |> select(team_id, team), by = "team_id")
+knitr::kable(game_count_review)
+```
+
+## Clean roster talent and recruiting
+
+Roster talent represents the whole roster; recruiting rank represents the
+incoming class. Neither is a substitute for actual spending.
+
+```{r talent}
+talent_raw <- require_columns(talent_raw, c("school", "talent"), "Roster talent")
+talent_clean <- talent_raw |>
+  transmute(team_id = match_team(school), school_label = school,
+            season = 2025L, team_talent = as.numeric(talent)) |>
+  distinct()
+```
+
+```{r recruiting}
+numeric_value <- function(x) {
+  if (is.numeric(x)) return(as.numeric(x))
+  parse_number(as.character(x), na = c("", "NA", "N/A", "-", "--"))
+}
+
+recruiting_clean <- recruit_raw |>
+  require_columns(c("team", "rank", "class_score", "recruits"), "Recruiting") |>
+  transmute(team_id = match_team(team), school_label = str_squish(team),
+            season = 2025L, recruiting_rank = numeric_value(rank),
+            recruiting_score = numeric_value(class_score),
+            recruits = numeric_value(recruits)) |>
+  distinct()
+```
+
+## Review unmatched schools and duplicate keys
+
+Missing values are retained. The merge must not silently discard a funded
+school or multiply observations. Review unmatched names before proceeding.
+
+```{r review}
+unmatched <- bind_rows(
+  nil_clean |> filter(is.na(team_id)) |> transmute(source = "NIL", school_label),
+  talent_clean |> filter(is.na(team_id)) |> transmute(source = "Talent", school_label),
+  recruiting_clean |> filter(is.na(team_id)) |> transmute(source = "Recruiting", school_label)
+)
+duplicate_keys <- bind_rows(
+  nil_clean |> filter(!is.na(team_id)) |> count(team_id, season) |>
+    filter(n > 1L) |> mutate(source = "NIL"),
+  talent_clean |> filter(!is.na(team_id)) |> count(team_id, season) |>
+    filter(n > 1L) |> mutate(source = "Talent"),
+  recruiting_clean |> filter(!is.na(team_id)) |> count(team_id, season) |>
+    filter(n > 1L) |> mutate(source = "Recruiting")
+)
+write_csv(unmatched, file.path(processed_dir, "unmatched_schools.csv"))
+write_csv(duplicate_keys, file.path(processed_dir, "duplicate_keys.csv"))
+write_csv(game_count_review, file.path(processed_dir, "game_count_review.csv"))
+
+knitr::kable(unmatched)
+knitr::kable(duplicate_keys)
+```
 
 ## Save the cleaned data
 
-Write to `../data/processed/`.
+```{r save}
+write_csv(teams_clean, file.path(processed_dir, "teams_clean.csv"))
+write_csv(nil_clean, file.path(processed_dir, "nil_clean.csv"))
+write_csv(team_games, file.path(processed_dir, "team_games_clean.csv"))
+write_csv(performance_clean, file.path(processed_dir, "performance_clean.csv"))
+write_csv(talent_clean, file.path(processed_dir, "talent_clean.csv"))
+write_csv(recruiting_clean, file.path(processed_dir, "recruiting_clean.csv"))
+
+cleaning_summary <- tibble(
+  dataset = c("Teams", "NIL", "Team games", "Performance", "Talent", "Recruiting"),
+  rows = c(nrow(teams_clean), nrow(nil_clean), nrow(team_games),
+           nrow(performance_clean), nrow(talent_clean), nrow(recruiting_clean)),
+  unmatched_team_ids = c(0L, sum(is.na(nil_clean$team_id)), 0L, 0L,
+                         sum(is.na(talent_clean$team_id)),
+                         sum(is.na(recruiting_clean$team_id)))
+)
+write_csv(cleaning_summary, file.path(processed_dir, "cleaning_summary.csv"))
+knitr::kable(cleaning_summary)
+if (anyNA(nil_clean$team_id) || nrow(duplicate_keys) > 0L) {
+  warning("Review unmatched funding schools or duplicate keys before merging.")
+}
+```
+
+The next stage will use the 25 funding observations as its starting sample,
+join performance and recruiting by team ID and season, and retain missing
+financial or contextual values rather than imputing zeros. Game count flags
+must be reviewed to verify the regular-season definition.
