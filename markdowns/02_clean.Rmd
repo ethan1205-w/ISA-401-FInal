@@ -291,8 +291,3 @@ if (anyNA(nil_clean$team_id) || nrow(duplicate_keys) > 0L) {
   warning("Review unmatched funding schools or duplicate keys before merging.")
 }
 ```
-
-The next stage will use the 25 funding observations as its starting sample,
-join performance and recruiting by team ID and season, and retain missing
-financial or contextual values rather than imputing zeros. Game count flags
-must be reviewed to verify the regular-season definition.
