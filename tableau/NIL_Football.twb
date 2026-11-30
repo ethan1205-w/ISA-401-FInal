@@ -57,7 +57,7 @@
       <column datatype="integer" name="[ties]" role="measure" type="quantitative" caption="Ties" />
       <column datatype="real" name="[win_pct]" role="measure" type="quantitative" caption="2025 Winning Percentage" default-format="p0.0%" />
       <column datatype="real" name="[prior_win_pct]" role="measure" type="quantitative" caption="Prior Win Pct" default-format="p0.0%" />
-      <column datatype="real" name="[win_pct_change]" role="measure" type="quantitative" caption="Win Pct Change" default-format="p0.0%" />
+      <column datatype="real" name="[win_pct_change]" role="measure" type="quantitative" caption="Winning Percentage Change (2025 minus 2024)" default-format="p0.0%" />
       <column datatype="integer" name="[prior_wins]" role="measure" type="quantitative" caption="Prior Wins" />
       <column datatype="integer" name="[prior_losses]" role="measure" type="quantitative" caption="Prior Losses" />
       <column datatype="integer" name="[prior_games_played]" role="measure" type="quantitative" caption="Prior Games Played" />
@@ -396,7 +396,7 @@
       <layout-options>
         <title>
           <formatted-text>
-            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Funding versus improvement</run>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Estimated funding vs. year-over-year win rate change | r = 0.093</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -406,7 +406,7 @@
             <datasource caption="2025 Football" name="textscan.nil2025" />
           </datasources>
           <datasource-dependencies datasource="textscan.nil2025">
-            <column datatype="real" name="[win_pct_change]" role="measure" type="quantitative" caption="Win Pct Change" default-format="p0.0%" />
+            <column datatype="real" name="[win_pct_change]" role="measure" type="quantitative" caption="Winning Percentage Change (2025 minus 2024)" default-format="p0.0%" />
             <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Estimated Collective Funding ($M)" />
             <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
             <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
@@ -746,12 +746,23 @@ Talent scores come from CollegeFootballData; recruiting scores come from CFBTrac
         <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
           <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
             <formatted-text>
-              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">05 | Does funding predict improvement?
+              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">More Funding Does Not Necessarily Mean More Improvement
 </run>
-              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">Pearson r: year-over-year win percentage change 0.093. Selected sample; not actual NIL payments.</run>
+              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">Change in winning percentage from 2024 to 2025 | 25 selected programs</run>
             </formatted-text>
           </zone>
-          <zone id="3" name="Funding versus improvement" x="1500" y="15000" w="97000" h="80000" />
+          <zone id="3" name="Funding versus improvement" x="1500" y="23000" w="97000" h="59000" />
+          <zone id="4" type-v2="text" x="1500" y="12500" w="97000" h="4500">
+            <formatted-text><run fontname="Tableau Medium" fontsize="11" fontcolor="#E94B50">● SEC   </run><run fontname="Tableau Medium" fontsize="11" fontcolor="#F28E00">● Big Ten   </run><run fontname="Tableau Medium" fontsize="11" fontcolor="#3678A8">● ACC</run><run fontname="Tableau Book" fontsize="11" fontcolor="#516577">      Above zero = improved; below zero = declined. Each dot represents one program.</run></formatted-text>
+          </zone>
+          <zone id="5" type-v2="text" x="1500" y="17500" w="97000" h="5000">
+            <formatted-text><run fontname="Tableau Medium" fontsize="15" fontcolor="#17364D">11 improved   |   11 declined   |   3 unchanged   |   R² = 0.86%</run></formatted-text>
+          </zone>
+          <zone id="6" type-v2="text" x="1500" y="83500" w="97000" h="16000">
+            <formatted-text><run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Key takeaway: Estimated funding has almost no linear association with year-over-year improvement (r = 0.093).</run><run fontname="Tableau Book" fontsize="12" fontcolor="#17364D">
+Overall conclusion: Funding is more closely associated with roster talent and recruiting than winning. Financial resources alone do not guarantee better results.</run><run fontname="Tableau Book" fontsize="10" fontcolor="#516577">
+Sources: 247Sports, CollegeFootballData and CFBTrack. Selected sample; estimated collective funding potential is not actual NIL spending. Associations do not establish causation.</run></formatted-text>
+          </zone>
         </zone>
       </zones>
 
