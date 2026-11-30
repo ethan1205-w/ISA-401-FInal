@@ -1,27 +1,177 @@
 ---
-title: "01 Acquire"
+title: "01 Acquire — NIL and College Football"
 output:
   html_document:
     toc: true
     code_folding: show
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+## Setup
+
+We focus on the completed 2025 season. The financial measure below is estimated
+collective funding potential, not audited football payroll or actual NIL payments.
+The sample is restricted to the 25 programs listed in the financial article.
+
+```{r setup}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE)
+library(tidyverse)
+library(rvest)
+library(httr2)
+library(janitor)
+library(jsonlite)
+
+season <- 2025L
+raw_dir <- if (file.exists("project.Rproj")) "data/raw" else "../data/raw"
+dir.create(raw_dir, recursive = TRUE, showWarnings = FALSE)
 ```
 
-## Source 1: [name] ([web scraping / API / LLM extraction])
+## Source 1: 247Sports — estimated NIL collective funding (web scraping)
 
-What one row is: [ ]
+One row is one ranked program's estimated collective funding potential for 2025.
+The article attributes the estimates to NIL-NCAA.com; these are not official NCAA
+payment records. Do not interpret them as verified football-only expenditures.
+The article is a historical snapshot and explicitly discusses uncertainty.
 
-## Source 2: [name]
+```{r nil-collective}
+nil_url <- paste0(
+  "https://247sports.com/longformarticle/",
+  "college-football-nil-collective-leaders-for-2025-",
+  "ncaa-estimates-nations-top-25-spenders-241949240/"
+)
+nil_page <- read_html(nil_url)
+nil_text <- nil_page |>
+  html_elements("p, h2, h3, h4, li") |>
+  html_text2() |>
+  str_squish() |>
+  unique()
 
-What one row is: [ ]
+# Accept ranked entries such as "25. School Mascot: $9.3 million"
+# and "10. School Mascot ($14.8M)"; ignore article prose.
+pattern <- regex(
+  "^([0-9]{1,2})[.]\\s+(.+?)\\s*(?::|\\()\\s*\\$\\s*([0-9]+(?:[.][0-9]+)?)\\s*(?:million|M)\\s*\\)?\\s*$",
+  ignore_case = TRUE
+)
+matched <- str_match(nil_text, pattern)
+nil_raw <- tibble(
+  rank = as.integer(matched[, 2]),
+  school_label = str_trim(matched[, 3]),
+  estimated_collective_funding = as.numeric(matched[, 4]) * 1e6
+) |>
+  filter(!is.na(rank), between(rank, 1L, 25L)) |>
+  distinct() |>
+  arrange(rank) |>
+  mutate(
+    season = season,
+    spending_type = "estimated_collective_funding_potential",
+    source_url = nil_url,
+    retrieved_date = as.character(Sys.Date())
+  )
+if (nrow(nil_raw) != 25L || !identical(nil_raw$rank, 1:25)) {
+  stop("Expected exactly one row for each rank 1–25. Inspect nil_text and the source before continuing.")
+}
+stopifnot(all(nil_raw$estimated_collective_funding > 0))
+write_csv(nil_raw, file.path(raw_dir, "nil_collective_2025.csv"))
+nil_raw
+```
 
-## Source 3: [name]
+## Source 2: CollegeFootballData (API)
 
-What one row is: [ ]
+One row in the games response is one game. The FBS team list and roster talent
+responses provide team-level context. We request both 2024 and 2025 games
+to allow previous-season comparisons. We will define regular-season eligibility
+explicitly when cleaning (conference championship games may require exclusion).
+
+Request a key at https://collegefootballdata.com/key and place
+`CFBD_API_KEY=your_key` in the project-root .Renviron file. Restart R.
+Do not commit the key. The code also reads the local file when knitting from
+the markdowns directory.
+
+```{r cfbd}
+if (!nzchar(Sys.getenv("CFBD_API_KEY"))) {
+  env_file <- if (file.exists("project.Rproj")) ".Renviron" else "../.Renviron"
+  if (file.exists(env_file)) readRenviron(env_file)
+}
+api_key <- Sys.getenv("CFBD_API_KEY")
+if (!nzchar(api_key)) {
+  stop("Set CFBD_API_KEY in your local .Renviron, then restart R.")
+}
+
+cfbd_get <- function(endpoint, year, ..., filename) {
+  request(paste0("https://api.collegefootballdata.com/", endpoint)) |>
+    req_auth_bearer_token(api_key) |>
+    req_url_query(year = year, ...) |>
+    req_timeout(60) |>
+    req_retry(max_tries = 3) |>
+    req_perform() |>
+    resp_body_string() -> response_text
+
+  result <- fromJSON(response_text, flatten = TRUE)
+  if (!is.data.frame(result) || nrow(result) == 0L) {
+    stop(paste("Empty or unexpected API result:", endpoint, year))
+  }
+  writeLines(response_text, file.path(raw_dir, paste0(filename, ".json")))
+  # JSON preserves nested arrays; RDS preserves parsed types.
+  saveRDS(result, file.path(raw_dir, paste0(filename, ".rds")))
+  message(filename, ": ", nrow(result), " rows")
+  result
+}
+
+games_2024 <- cfbd_get("games", 2024L, seasonType = "regular",
+                      classification = "fbs", filename = "cfbd_games_2024")
+games_2025 <- cfbd_get("games", season, seasonType = "regular",
+                      classification = "fbs", filename = "cfbd_games_2025")
+teams_2025 <- cfbd_get("teams/fbs", season, filename = "cfbd_teams_2025")
+talent_2025 <- cfbd_get("talent", season, filename = "cfbd_talent_2025")
+
+glimpse(games_2025)
+glimpse(teams_2025)
+glimpse(talent_2025)
+```
+
+## Source 3: CFBTrack — 2025 recruiting rankings (web scraping)
+
+One row is a school's 2025 recruiting class ranking. The class score measures
+incoming recruiting talent, not total roster quality. Conference labels will
+be checked against the 2025 CFBD team list; the website may use current membership.
+
+```{r recruiting}
+recruit_url <- "https://cfbtrack.com/recruiting/rankings/2025"
+recruit_page <- read_html(recruit_url)
+recruit_tables <- recruit_page |>
+  html_elements("table") |>
+  html_table()
+recruit_tables <- map(recruit_tables, clean_names)
+candidates <- keep(recruit_tables, function(x) {
+  all(c("rank", "team", "class_score", "recruits") %in% names(x))
+})
+if (length(candidates) != 1L) {
+  stop("Recruiting table schema changed; inspect the source before continuing.")
+}
+recruiting_raw <- candidates[[1]] |>
+  mutate(season = season, source_url = recruit_url,
+         retrieved_date = as.character(Sys.Date()))
+stopifnot(nrow(recruiting_raw) >= 100L,
+          !anyDuplicated(recruiting_raw$team))
+write_csv(recruiting_raw, file.path(raw_dir, "recruiting_2025.csv"))
+glimpse(recruiting_raw)
+```
 
 ## Save the raw data
 
-Write each source to `../data/raw/`.
+```{r inventory}
+inventory <- tibble(
+  source = c("247Sports (NIL-NCAA estimates)", "CollegeFootballData games 2024",
+             "CollegeFootballData games 2025", "CollegeFootballData FBS teams",
+             "CollegeFootballData roster talent", "CFBTrack recruiting"),
+  rows = c(nrow(nil_raw), nrow(games_2024), nrow(games_2025),
+           nrow(teams_2025), nrow(talent_2025), nrow(recruiting_raw)),
+  retrieved_date = as.character(Sys.Date())
+)
+write_csv(inventory, file.path(raw_dir, "acquisition_inventory.csv"))
+knitr::kable(inventory)
+```
+
+The next stage will standardize team names, establish one observation per
+team-season, and validate joins. No missing NIL estimates will be imputed
+as zero. The 25-school sample is selected on estimated funding, so conclusions
+must not be generalized to all FBS programs without broader data.
