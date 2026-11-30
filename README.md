@@ -19,7 +19,7 @@ Miami University — Farmer School of Business
 | Member | What I built | Portfolio project entry |
 |---|---|---|
 | Ethan Williams | To be documented | Pending |
-| [Team member] | To be documented | Pending |
+| Ryan Chaney | To be documented | Pending |
 | [Team member] | To be documented | Pending |
 
 Each member will add the project to their own portfolio, link to this repository and dashboard, and update their portfolio and business_intelligence README skills sections.
