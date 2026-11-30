@@ -1,17 +1,17 @@
-# Does Money Buy Wins? The Economics of NIL in College Football
+# The Price of Winning: Exploring NIL Funding, Talent, and Performance in College Football
 
 ISA 401 Final Project | Fall 2026 | Team 20 | Section B  
 Miami University — Farmer School of Business
 
-**Status:** R data pipeline completed and programmed validation passed. Tableau workbook prepared; native Tableau Story, public dashboard link, recorded presentation and individual portfolio entries remain to be finalized. Source verification remains pending.
+**Status:** R data pipeline completed and programmed validation passed. Tableau Story published to Tableau Public (link supplied by the team); recorded presentation and individual portfolio entries remain to be finalized. Source verification remains pending.
 
 ## Submission
 
 | Item | Link |
 |---|---|
-| Dashboard (Tableau Public) | Pending publication of the final Story |
+| Dashboard (Tableau Public) | [The Price of Winning — Tableau Public](https://public.tableau.com/app/profile/ethan.williams2180/viz/NIL_Football_Final/ThePriceofWinning) |
 | Recorded technical presentation (YouTube, unlisted) | Pending |
-| Editable Tableau workbook (local copy) | [Packaged workbook](tableau/NIL_Football.twbx) · [Unpackaged workbook](tableau/NIL_Football.twb) |
+| Editable Tableau workbook (local copy) | [Final packaged Story workbook](tableau/NIL_Football_Final.twbx) · [Development workbook](tableau/NIL_Football.twb) |
 | This repository | [GitHub](https://github.com/ethan1205-w/ISA-401-FInal) |
 
 ## Team
@@ -161,7 +161,7 @@ The funding variable is a proxy for estimated collective funding potential, not 
 - [ ] Verify historical source estimates and season records
 - [ ] Confirm individual contributions and add both portfolio project links
 - [ ] Record R/package versions
-- [ ] Complete Tableau Story with team names and Team 20 on first story point; publish to Tableau Public
+- [x] Complete Tableau Story with team names and Team 20 on first story point; publish to Tableau Public (team-reported; public rendering still to be checked)
 - [ ] Record 8–12 minute technical presentation and add unlisted YouTube link
 - [ ] Each member updates portfolio project and Skills sections and business_intelligence README
 - [ ] Verify dashboard/video/repository links and submit repository URL to Canvas by December 4, 2026, 11:59 PM
