@@ -1,6 +1,6 @@
 # The Impact of NIL Spending on College Football Performance
 
-ISA 401 Final Project | Fall 2026 | Team [number] | Section B
+ISA 401 Final Project | Fall 2026 | Team 20 | Section B
 
 Miami University — Farmer School of Business
 
@@ -20,7 +20,7 @@ Miami University — Farmer School of Business
 |---|---|---|
 | Ethan Williams | To be documented | Pending |
 | Ryan Chaney | To be documented | Pending |
-| [Team member] | To be documented | Pending |
+
 
 Each member will add the project to their own portfolio, link to this repository and dashboard, and update their portfolio and business_intelligence README skills sections.
 
