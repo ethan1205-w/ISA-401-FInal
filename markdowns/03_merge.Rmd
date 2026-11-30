@@ -1,25 +1,198 @@
 ---
-title: "03 Merge"
+title: "03 Merge — NIL and College Football"
 output:
   html_document:
     toc: true
     code_folding: show
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+## Setup
+
+```{r setup}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE)
+library(tidyverse)
+root <- if (file.exists("project.Rproj")) "." else ".."
+processed_dir <- file.path(root, "data", "processed")
+read_clean <- function(name) {
+  read_csv(file.path(processed_dir, name),
+           col_types = cols(team_id = col_character(), .default = col_guess()))
+}
+funding <- read_clean("nil_clean.csv")
+teams <- read_clean("teams_clean.csv")
+performance <- read_clean("performance_clean.csv")
+talent <- read_clean("talent_clean.csv")
+recruiting <- read_clean("recruiting_clean.csv")
 ```
 
 ## Keys
 
-Which columns link the sources, and how you made them match.
+All sources are standardized to CollegeFootballData team IDs in 02_clean.Rmd.
+The main key is team_id and season. The funding table defines the sample:
+25 programs in the historical 2025 estimated collective funding ranking.
+
+Do not use the funding estimates as verified NIL spending. We retain the
+financial definition and source and never replace missing estimates with zero.
+
+```{r keys}
+keys <- c("team_id", "season")
+
+check_keys <- function(x, label, allow_missing = FALSE) {
+  if (!all(keys %in% names(x))) stop(label, ": missing key columns.")
+  missing <- x |> filter(is.na(team_id) | is.na(season) | team_id == "")
+  if (!allow_missing && nrow(missing) > 0L) {
+    print(missing)
+    stop(label, ": unmatched keys. Review 02_clean.Rmd and unmatched_schools.csv.")
+  }
+  matched <- x |> filter(!is.na(team_id), team_id != "", !is.na(season))
+  duplicates <- matched |> count(team_id, season) |> filter(n > 1L)
+  if (nrow(duplicates) > 0L) {
+    print(duplicates)
+    stop(label, ": duplicate team-season keys. Resolve before joining.")
+  }
+  matched
+}
+
+funding <- check_keys(funding, "Funding")
+teams <- check_keys(teams, "Teams")
+performance <- check_keys(performance, "Performance")
+talent <- check_keys(talent, "Talent", allow_missing = TRUE)
+recruiting <- check_keys(recruiting, "Recruiting", allow_missing = TRUE)
+
+stopifnot(nrow(funding) == 25L, all(funding$season == 2025L))
+
+performance_2025 <- performance |> filter(season == 2025L)
+prior_performance <- performance |>
+  filter(season == 2024L) |>
+  transmute(team_id, season = season + 1L,
+            prior_games_played = games_played,
+            prior_wins = wins, prior_losses = losses,
+            prior_win_pct = win_pct)
+```
 
 ## Join
 
+Use left joins so that all 25 funding observations remain in the analysis.
+Unmatched contextual records remain missing, not zero. Check row counts
+after every join and save an audit of missing matches.
+
+```{r join}
+sources <- list(
+  teams = teams |> select(team_id, season, team, conference, mascot),
+  performance = performance_2025,
+  prior_performance = prior_performance,
+  talent = talent |> select(team_id, season, team_talent),
+  recruiting = recruiting |> select(team_id, season, recruiting_rank,
+                                     recruiting_score, recruits)
+)
+
+merged <- funding
+join_audit <- tibble(source = character(), rows_before = integer(),
+                     rows_after = integer(), unmatched = integer())
+unmatched_joins <- tibble(source = character(), team_id = character(),
+                          season = integer(), school_label = character())
+
+for (source in names(sources)) {
+  current <- sources[[source]]
+  missing <- merged |> anti_join(current, by = keys) |>
+    transmute(source = source, team_id, season, school_label)
+  before <- nrow(merged)
+  merged <- left_join(merged, current, by = keys)
+  after <- nrow(merged)
+  join_audit <- bind_rows(join_audit, tibble(
+    source = source, rows_before = before, rows_after = after,
+    unmatched = nrow(missing)
+  ))
+  unmatched_joins <- bind_rows(unmatched_joins, missing)
+  if (after != before) stop(source, ": join changed the number of rows.")
+}
+
+stopifnot(nrow(merged) == 25L, !anyDuplicated(merged[keys]))
+```
+
+## Calculate analysis variables
+
+The financial denominator is estimated collective funding potential.
+Cost per win and wins per million are descriptive ratios, not actual
+financial returns or estimates of the causal effect of NIL. Cost per win
+is undefined for zero wins; wins per million is undefined for nonpositive
+or missing funding.
+
+```{r metrics}
+football_final <- merged |>
+  mutate(
+    funding_millions = estimated_collective_funding / 1e6,
+    cost_per_win = if_else(!is.na(wins) & wins > 0 &
+                             !is.na(estimated_collective_funding) &
+                             estimated_collective_funding > 0,
+                           estimated_collective_funding / wins, NA_real_),
+    wins_per_million = if_else(!is.na(funding_millions) & funding_millions > 0,
+                               wins / funding_millions, NA_real_),
+    win_pct_change = win_pct - prior_win_pct,
+    win_change = wins - prior_wins,
+    performance_rank = min_rank(desc(win_pct)),
+    funding_rank_minus_performance_rank = funding_rank - performance_rank
+  ) |>
+  select(team_id, team, conference, season, funding_rank,
+         estimated_collective_funding, funding_millions, spending_type,
+         spending_source, games_played, wins, losses, ties, win_pct,
+         prior_win_pct, win_pct_change, prior_wins, prior_losses,
+         prior_games_played, win_change, points_per_game,
+         points_allowed_per_game, point_differential, team_talent,
+         recruiting_rank, recruiting_score, recruits, cost_per_win,
+         wins_per_million, performance_rank,
+         funding_rank_minus_performance_rank, school_label, mascot) |>
+  arrange(funding_rank)
+
+# Positive rank difference indicates a better performance rank than funding rank
+# within this sample. Tied win percentages share the same performance rank.
+```
+
 ## Check the join
 
-Rows before and after each join, and the rows that did not match.
+```{r check}
+knitr::kable(join_audit)
+knitr::kable(unmatched_joins)
+
+missing_summary <- football_final |>
+  summarise(across(everything(), ~ sum(is.na(.)))) |>
+  pivot_longer(everything(), names_to = "variable", values_to = "missing_count") |>
+  mutate(missing_pct = 100 * missing_count / nrow(football_final)) |>
+  arrange(desc(missing_count))
+knitr::kable(missing_summary)
+
+game_count_flags <- football_final |>
+  filter(is.na(games_played) | games_played != 12L |
+           is.na(prior_games_played) | prior_games_played != 12L |
+           coalesce(ties, 0L) > 0L) |>
+  select(team, games_played, prior_games_played, ties)
+
+knitr::kable(game_count_flags)
+write_csv(join_audit, file.path(processed_dir, "join_audit.csv"))
+write_csv(unmatched_joins, file.path(processed_dir, "unmatched_joins.csv"))
+write_csv(missing_summary, file.path(processed_dir, "merged_missing_summary.csv"))
+write_csv(game_count_flags, file.path(processed_dir, "sample_game_count_flags.csv"))
+
+if (anyNA(football_final$team) || anyNA(football_final$win_pct)) {
+  stop("Missing team or current-season performance. Review join audit before exporting.")
+}
+if (nrow(game_count_flags) > 0L) {
+  warning("Review flagged season game counts in 04_validate.Rmd before interpreting results.")
+}
+if (nrow(unmatched_joins) > 0L) {
+  warning("Some contextual joins are unmatched. Review the audit; missing values are retained.")
+}
+```
 
 ## Save the final dataset
 
-Write to `../data/processed/`.
+```{r save}
+write_csv(football_final, file.path(processed_dir, "football_final.csv"))
+cat("Rows:", nrow(football_final), "| Columns:", ncol(football_final))
+knitr::kable(football_final |>
+  select(team, conference, funding_millions, wins, losses, win_pct,
+         recruiting_rank, wins_per_million))
+```
+
+This is the candidate Tableau dataset. Complete 04_validate.Rmd and resolve
+material data issues before publishing the dashboard. All comparisons are
+restricted to the sampled programs, not the entire FBS population.
