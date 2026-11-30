@@ -1,0 +1,5 @@
+check,passed
+Exactly 25 rows,TRUE
+All funding ranks present,TRUE
+Joins preserve rows,TRUE
+All required row-level checks pass,TRUE

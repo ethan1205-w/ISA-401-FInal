@@ -1,0 +1,19 @@
+rule,severity,rows_flagged,status
+Missing team-season identifier,Required,0,Pass
+Duplicate team-season identifier,Required,0,Pass
+Season is not 2025,Required,0,Pass
+Missing or nonpositive funding estimate,Required,0,Pass
+Invalid funding rank,Required,0,Pass
+Unexpected financial measure,Required,0,Pass
+Missing source URL,Required,0,Pass
+Invalid game totals,Required,0,Pass
+Invalid winning percentage,Required,0,Pass
+Invalid funding per win,Required,0,Pass
+Invalid wins per million,Required,0,Pass
+Review 2025 game count,Review,0,Pass
+Review 2024 game count,Review,0,Pass
+Review tied games,Review,0,Pass
+Missing conference,Review,0,Pass
+Missing prior winning percentage,Review,0,Pass
+Missing roster talent,Review,0,Pass
+Missing recruiting rank or score,Review,0,Pass

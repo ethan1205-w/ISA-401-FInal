@@ -1,0 +1,5 @@
+relationship,n,pearson_r,spearman_r
+Funding vs winning percentage,25,0.38428809310386164,0.3762944099430323
+Funding vs win percentage change,25,0.09265724367152343,0.11617206325532241
+Funding vs roster talent,25,0.6769608452451867,0.7276923076923076
+Funding vs recruiting class score,25,0.6443896660154004,0.6469230769230769
