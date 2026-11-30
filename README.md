@@ -1,100 +1,117 @@
-# [Project Title]
+# The Impact of NIL Spending on College Football Performance
 
-ISA 401 Final Project, Fall 2026, Team [number], Section B
+ISA 401 Final Project | Fall 2026 | Team [number] | Section B
 
-<!--
-How to use this template (delete this comment block once your team is set up):
+Miami University — Farmer School of Business
 
-1. One teammate clicks "Use this template" > "Create a new repository" on GitHub.
-   Owner: that teammate. Name: something descriptive (for example, ohio-housing-affordability).
-   Visibility: Public.
-2. That teammate opens Settings > Collaborators and adds every other team member.
-3. Every team member clones the new repository in GitHub Desktop (File > Clone repository)
-   to M:\isa401\ and opens project.Rproj in RStudio.
-4. Replace every [bracketed] placeholder below. Keep the headings: they follow the
-   Project page on Canvas, and this README is the index of your final submission.
-
-Never commit API keys. Keep them in a .Renviron file in this folder (already in .gitignore).
--->
+**Project status:** Data acquisition and analysis in development. Proposed sources, variables, and methods below are subject to verification.
 
 ## Submission
 
 | Item | Link |
 |---|---|
-| Dashboard (Tableau Public or Power BI) | [link] |
-| Recorded technical presentation (YouTube, unlisted) | [link] |
-| This repository | [link] |
+| Dashboard (Tableau Public or Power BI) | Pending |
+| Recorded technical presentation (YouTube, unlisted) | Pending |
+| This repository | [GitHub](https://github.com/ethan1205-w/ISA-401-FInal) |
 
 ## Team
 
 | Member | What I built | Portfolio project entry |
 |---|---|---|
-| [First Last] | [for example: the API pulls and the merge] | [https://USERNAME.github.io/portfolio/#...] |
-| [First Last] | [ ] | [ ] |
-| [First Last] | [ ] | [ ] |
+| Ethan Williams | To be documented | Pending |
+| [Team member] | To be documented | Pending |
+| [Team member] | To be documented | Pending |
 
-Each member adds this project to their own portfolio site, in their own words, with a link
-back to this repository and the dashboard, and updates the Skills section of their portfolio
-and of their `business_intelligence` README with skills they used in this project.
+Each member will add the project to their own portfolio, link to this repository and dashboard, and update their portfolio and business_intelligence README skills sections.
 
 ## The Question
 
-[The research question or business problem, in one or two sentences.]
+To what extent is Name, Image, and Likeness (NIL) spending associated with college football team performance, and which programs achieve the greatest on-field success relative to their NIL investment?
 
-[Why it matters, and what makes it interesting or new compared with analyzing an existing dataset.]
+College football programs increasingly compete for talent through athlete compensation. Understanding whether greater financial investment is associated with winning can help athletic departments and stakeholders evaluate resource allocation. Rather than using a prepackaged dataset, our team plans to integrate financial estimates, football results, and recruiting or roster data.
+
+We will examine winning percentage, spending efficiency, and differences across conferences, with additional context from roster talent and schedule strength where available. The proposed scope is completed FBS seasons, prioritizing Power Four teams and years with comparable spending estimates.
 
 ## Data Sources
 
-At least three real-world sources, collected with at least two methods (web scraping, API,
-LLM extraction from text).
+At least three real-world sources and two acquisition methods will be used. The following are candidate sources, not yet confirmed as successfully collected.
 
 | Source | Link | Method | One row is | Code |
 |---|---|---|---|---|
-| [name] | [url] | [web scraping / API / LLM extraction] | [one listing on one date] | `markdowns/01_acquire.Rmd` |
-| [name] | [url] | [ ] | [ ] | [ ] |
-| [name] | [url] | [ ] | [ ] | [ ] |
+| NIL-NCAA | [Website](https://nil-ncaa.com/) | Web scraping, subject to availability | School and reporting period with estimated spending | `markdowns/01_acquire.Rmd` |
+| CollegeFootballData | [API](https://collegefootballdata.com/) | API | Team-season record or game, depending on endpoint | `markdowns/01_acquire.Rmd` |
+| CBS Sports or Sports Illustrated | [CBS Sports](https://www.cbssports.com/college-football/) / [Sports Illustrated](https://www.si.com/college-football) | Structured extraction from published reporting | Reported school spending estimate with source and date | `markdowns/01_acquire.Rmd` |
+
+We will verify coverage, definitions, access restrictions, and comparability before finalizing sources. Player NIL valuations will not be treated as actual payments.
 
 ## Pipeline
 
-| Step | File | What it does |
+| Step | File | What it does (planned) |
 |---|---|---|
-| 1. Acquire | `markdowns/01_acquire.Rmd` | [ ] |
-| 2. Clean and transform | `markdowns/02_clean.Rmd` | [ ] |
-| 3. Merge | `markdowns/03_merge.Rmd` | [ ] |
-| 4. Validate and summarize | `markdowns/04_validate.Rmd` | [ ] |
+| 1. Acquire | `markdowns/01_acquire.Rmd` | Collect spending estimates, football results, recruiting and contextual data |
+| 2. Clean and transform | `markdowns/02_clean.Rmd` | Standardize school names, seasons, monetary units and compensation definitions |
+| 3. Merge | `markdowns/03_merge.Rmd` | Join sources at the team-season level and calculate performance metrics |
+| 4. Validate and summarize | `markdowns/04_validate.Rmd` | Check data quality, unmatched records and descriptive relationships |
 
-Raw files go in `data/raw/`; the cleaned and merged files go in `data/processed/`.
+Raw files go in `data/raw/`; cleaned and merged files go in `data/processed/`. All core data work will be completed in R.
 
 ## How to Reproduce
 
-1. R version: [4.x.x]. Packages: [list them, or point to the setup chunk that installs them].
-2. API keys: create a `.Renviron` file in this folder with these names (values are your own):
-   - `[KEY_NAME]=`
-3. Knit the four files in `markdowns/` in order, 01 to 04.
+Planned instructions; exact package versions and credentials will be confirmed once the pipeline is implemented.
+
+1. Clone this repository and open `project.Rproj` in RStudio.
+2. Install the packages used by the R Markdown setup chunks (anticipated: tidyverse, rvest, httr2, jsonlite, janitor).
+3. If using CollegeFootballData, obtain an API key and store it in the local, git-ignored `.Renviron` file. Proposed variable name: `CFBD_API_KEY`.
+4. Knit the four R Markdown files in order, 01 through 04.
+5. Import the final validated CSV into Tableau or Power BI.
+
+Never commit API keys or other credentials.
 
 ## The Final Dataset
 
-- File: `data/processed/[name].csv`
-- One row is: [ ]
-- Rows and columns: [ ]
+- Proposed file: `data/processed/football_final.csv`
+- One row is: one college football team in one completed season.
+- Rows and columns: pending acquisition and validation.
 
 | Column | Type | Description | Source |
 |---|---|---|---|
-| [ ] | [ ] | [ ] | [ ] |
+| team | Character | Standardized school name | Multiple |
+| season | Integer | Football season | Multiple |
+| conference | Character | Conference in that season | CollegeFootballData |
+| nil_spend | Numeric | Comparable estimated NIL spending in dollars | Spending reports |
+| spending_type | Character | NIL-only or other compensation definition | Spending reports |
+| spending_source | Character | Source URL or citation | Spending reports |
+| wins | Integer | Regular-season wins | CollegeFootballData |
+| losses | Integer | Regular-season losses | CollegeFootballData |
+| win_pct | Numeric | Wins divided by games played | Calculated |
+| prior_win_pct | Numeric | Previous season winning percentage | CollegeFootballData |
+| team_talent | Numeric | Roster talent score, where available | CollegeFootballData |
+| recruiting_rank | Integer | Recruiting ranking, where available | CollegeFootballData |
+| strength_of_schedule | Numeric | Schedule difficulty, where available | Football data |
+| cost_per_win | Numeric | Comparable spending divided by wins; missing for zero wins | Calculated |
+| wins_per_million | Numeric | Wins per million dollars of comparable spending | Calculated |
 
 ## Data Issues and How We Handled Them
 
-[Missing values, inconsistent formats, duplicate records, mismatched keys: what you found and what you did.]
+Planned checks include inconsistent school names, conference realignment, missing financial estimates, duplicate team-season records, inconsistent spending definitions and failed joins. Missing spending will not be replaced with zero. We will retain source links and reporting periods and document exclusions. Actual issues and resolutions will be added after processing.
 
 ## Validation Table
 
-The observations that break an expected rule (impossible values, duplicates, invalid labels or
-codes, failed joins). Produced in `markdowns/04_validate.Rmd`.
+The validation table will be produced in `markdowns/04_validate.Rmd`. Counts are pending execution.
 
 | Rule | Rows that break it | What we did |
 |---|---|---|
-| [ ] | [ ] | [ ] |
+| Team-season key is unique | Pending | Investigate duplicates before merging |
+| Winning percentage is between 0 and 1 | Pending | Check game totals and calculations |
+| Spending is nonnegative when reported | Pending | Review source and units |
+| Spending definitions and periods are comparable | Pending | Separate or exclude incompatible estimates |
+| Team-season joins match expected records | Pending | Review unmatched schools and seasons |
+| Cost per win is undefined for zero wins | Pending | Record as missing rather than divide by zero |
 
 ## Limitations
 
-[Assumptions, gaps in the data, and what the dataset cannot answer.]
+Actual NIL payments are not comprehensively public. Estimates may differ by methodology, reporting period and whether they include direct university revenue sharing. We will distinguish NIL spending from combined roster compensation and player market valuations. Data availability may limit the number of teams or seasons included.
+
+Winning also depends on factors such as coaching, roster talent, prior performance and schedule difficulty. Observational associations do not establish that NIL spending causes winning. Spending efficiency measures are descriptive and should not be interpreted as financial returns or proof of incremental wins.
+
+Final findings will be added after the dataset has been validated and the dashboard completed.
