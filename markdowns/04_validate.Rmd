@@ -1,21 +1,271 @@
 ---
-title: "04 Validate and Summarize"
+title: "04 Validate and Summarize — NIL and College Football"
 output:
   html_document:
     toc: true
     code_folding: show
 ---
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+## Setup
+
+```{r setup}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, fig.width = 9, fig.height = 5)
+library(tidyverse)
+root <- if (file.exists("project.Rproj")) "." else ".."
+processed_dir <- file.path(root, "data", "processed")
+football <- read_csv(file.path(processed_dir, "football_final.csv"),
+                     col_types = cols(team_id = col_character(), .default = col_guess()))
+join_audit <- read_csv(file.path(processed_dir, "join_audit.csv"), show_col_types = FALSE)
+unmatched_joins <- read_csv(file.path(processed_dir, "unmatched_joins.csv"),
+                            show_col_types = FALSE)
+funding_raw <- read_csv(file.path(root, "data", "raw", "nil_collective_2025.csv"),
+                       show_col_types = FALSE)
 ```
 
 ## Validation rules
 
+One row should represent one funded program in the 2025 season. The financial
+measure is estimated collective funding potential, not observed NIL payments.
+The expected sample is 25 ranked programs, not all FBS schools.
+
+```{r rules}
+# Each rule returns the specific rows needing attention.
+# Required failures block release; review flags require investigation.
+near_value <- function(x, y) !is.na(x) & !is.na(y) & abs(x - y) < 1e-6
+
+rules <- list(
+  "Missing team-season identifier" = is.na(football$team_id) |
+    is.na(football$team) | is.na(football$season),
+  "Duplicate team-season identifier" = duplicated(football[c("team_id", "season")]) |
+    duplicated(football[c("team_id", "season")], fromLast = TRUE),
+  "Season is not 2025" = is.na(football$season) | football$season != 2025,
+  "Missing or nonpositive funding estimate" = is.na(football$estimated_collective_funding) |
+    football$estimated_collective_funding <= 0,
+  "Invalid funding rank" = is.na(football$funding_rank) |
+    !(football$funding_rank %in% 1:25) |
+    duplicated(football$funding_rank) |
+    duplicated(football$funding_rank, fromLast = TRUE),
+  "Unexpected financial measure" = is.na(football$spending_type) |
+    football$spending_type != "estimated_collective_funding_potential",
+  "Missing source URL" = is.na(football$spending_source) |
+    football$spending_source == "",
+  "Invalid game totals" = is.na(football$games_played) |
+    football$games_played <= 0 | is.na(football$wins) |
+    is.na(football$losses) | is.na(football$ties) |
+    football$wins < 0 | football$losses < 0 | football$ties < 0 |
+    !near_value(football$wins + football$losses + football$ties, football$games_played),
+  "Invalid winning percentage" = is.na(football$win_pct) |
+    football$win_pct < 0 | football$win_pct > 1 |
+    !near_value(football$win_pct, football$wins / football$games_played),
+  "Invalid funding per win" = if_else(
+    coalesce(football$wins > 0, FALSE),
+    !near_value(football$cost_per_win, football$estimated_collective_funding / football$wins),
+    !is.na(football$cost_per_win)),
+  "Invalid wins per million" = !near_value(
+    football$wins_per_million, football$wins / (football$estimated_collective_funding / 1e6)),
+  "Review 2025 game count" = is.na(football$games_played) | football$games_played != 12,
+  "Review 2024 game count" = is.na(football$prior_games_played) |
+    football$prior_games_played != 12,
+  "Review tied games" = is.na(football$ties) | football$ties > 0,
+  "Missing conference" = is.na(football$conference),
+  "Missing prior winning percentage" = is.na(football$prior_win_pct),
+  "Missing roster talent" = is.na(football$team_talent),
+  "Missing recruiting rank or score" = is.na(football$recruiting_rank) |
+    is.na(football$recruiting_score)
+)
+required_count <- 11L
+
+validation_table <- tibble(
+  rule = names(rules),
+  severity = c(rep("Required", required_count), rep("Review", length(rules) - required_count)),
+  rows_flagged = map_int(rules, ~ sum(coalesce(.x, TRUE)))
+) |>
+  mutate(status = if_else(rows_flagged == 0L, "Pass", "Investigate"))
+
+validation_details <- imap_dfr(rules, function(flag, label) {
+  football |> filter(coalesce(flag, TRUE)) |>
+    transmute(rule = label, team_id, team, season, funding_rank,
+              games_played, prior_games_played, wins, losses, win_pct)
+})
+```
+
 ## Validation table
 
-The rows that break each rule.
+```{r validation}
+knitr::kable(validation_table)
+knitr::kable(validation_details)
+knitr::kable(join_audit)
+knitr::kable(unmatched_joins)
+
+write_csv(validation_table, file.path(processed_dir, "validation_table.csv"))
+write_csv(validation_details, file.path(processed_dir, "validation_details.csv"))
+
+sample_checks <- tibble(
+  check = c("Exactly 25 rows", "All funding ranks present", "Joins preserve rows",
+            "All required row-level checks pass"),
+  passed = c(nrow(football) == 25L,
+             identical(sort(as.integer(football$funding_rank)), 1:25),
+             all(join_audit$rows_before == join_audit$rows_after),
+             all(validation_table$rows_flagged[validation_table$severity == "Required"] == 0L))
+)
+knitr::kable(sample_checks)
+write_csv(sample_checks, file.path(processed_dir, "validation_sample_checks.csv"))
+
+if ("acquisition_method" %in% names(funding_raw)) {
+  knitr::kable(count(funding_raw, acquisition_method))
+}
+
+if (!all(sample_checks$passed)) {
+  stop("Required checks failed. Review validation files before analysis.")
+}
+```
+
+A successful knit does not establish source accuracy. Before publishing,
+manually compare all funding values against the cited article and verify
+flagged game counts against each school's regular-season schedule.
+Missing recruiting or talent information is retained. Record resolutions
+in the README and rerun earlier stages when corrections are necessary.
 
 ## Descriptive summaries
 
-Summary statistics, data quality checks, and exploratory charts.
+```{r summary}
+avg <- function(x) if (all(is.na(x))) NA_real_ else mean(x, na.rm = TRUE)
+
+summary_stats <- football |>
+  summarise(teams = n(),
+            total_estimated_funding = sum(estimated_collective_funding),
+            average_funding = mean(estimated_collective_funding),
+            median_funding = median(estimated_collective_funding),
+            average_wins = mean(wins),
+            average_win_pct = mean(win_pct),
+            average_wins_per_million = avg(wins_per_million))
+knitr::kable(summary_stats, digits = 3)
+write_csv(summary_stats, file.path(processed_dir, "summary_statistics.csv"))
+
+conference_summary <- football |>
+  group_by(conference) |>
+  summarise(teams = n(), average_funding_millions = avg(funding_millions),
+            average_win_pct = avg(win_pct),
+            total_wins = sum(wins),
+            total_funding_millions = sum(funding_millions),
+            wins_per_million = total_wins / total_funding_millions,
+            .groups = "drop") |>
+  arrange(desc(average_funding_millions))
+knitr::kable(conference_summary, digits = 3)
+write_csv(conference_summary, file.path(processed_dir, "conference_summary.csv"))
+```
+
+Conference comparisons describe only sampled teams. The aggregate efficiency
+ratio divides total wins by total estimated funding, rather than averaging
+individual team ratios. Conferences with few observations warrant caution.
+
+## Exploratory charts
+
+```{r funding-performance}
+ggplot(football, aes(funding_millions, win_pct, color = conference)) +
+  geom_point(size = 3) +
+  geom_smooth(aes(group = 1), method = "lm", formula = y ~ x,
+              se = TRUE, color = "grey35") +
+  scale_y_continuous(labels = scales::label_percent(), limits = c(0, 1)) +
+  scale_x_continuous(labels = scales::label_dollar(suffix = "M")) +
+  labs(title = "Is estimated collective funding associated with winning?",
+       subtitle = "2025 | 25 programs selected by estimated funding rank",
+       x = "Estimated collective funding", y = "Winning percentage",
+       color = "Conference") +
+  theme_minimal()
+```
+
+```{r efficiency}
+efficiency <- football |>
+  arrange(desc(wins_per_million)) |>
+  select(team, conference, funding_millions, wins, win_pct,
+         cost_per_win, wins_per_million, funding_rank,
+         performance_rank, funding_rank_minus_performance_rank)
+knitr::kable(efficiency, digits = 3)
+write_csv(efficiency, file.path(processed_dir, "team_efficiency.csv"))
+
+ggplot(efficiency, aes(reorder(team, wins_per_million), wins_per_million)) +
+  geom_col(fill = "#386890") +
+  coord_flip() +
+  labs(title = "Wins per million dollars of estimated collective funding",
+       x = NULL, y = "Wins per $1 million") +
+  theme_minimal()
+```
+
+```{r recruiting-chart}
+ggplot(football, aes(funding_millions, recruiting_score, color = conference)) +
+  geom_point(size = 3, na.rm = TRUE) +
+  labs(title = "Estimated funding and incoming recruiting talent",
+       x = "Estimated collective funding ($ millions)",
+       y = "Recruiting class score", color = "Conference") +
+  theme_minimal()
+```
+
+## Correlation analysis
+
+```{r correlation}
+cor_pair <- function(x, y, label) {
+  keep <- is.finite(x) & is.finite(y)
+  x <- x[keep]
+  y <- y[keep]
+  usable <- length(x) >= 3L && sd(x) > 0 && sd(y) > 0
+  tibble(relationship = label, n = length(x),
+         pearson_r = if (usable) cor(x, y) else NA_real_,
+         spearman_r = if (usable) cor(x, y, method = "spearman") else NA_real_)
+}
+correlations <- bind_rows(
+  cor_pair(football$funding_millions, football$win_pct, "Funding vs winning percentage"),
+  cor_pair(football$funding_millions, football$win_pct_change, "Funding vs win percentage change"),
+  cor_pair(football$funding_millions, football$team_talent, "Funding vs roster talent"),
+  cor_pair(football$funding_millions, football$recruiting_score, "Funding vs recruiting class score")
+)
+knitr::kable(correlations, digits = 3)
+write_csv(correlations, file.path(processed_dir, "correlations.csv"))
+```
+
+## Exploratory regression
+
+Compare simple and adjusted associations on the same complete-case sample
+where possible. With only 25 selected teams, avoid highly parameterized models.
+The funding coefficient is the change in win proportion associated with
+one million dollars of estimated funding, not a causal effect.
+
+```{r regression}
+model_data <- football |>
+  filter(if_all(c(win_pct, funding_millions, prior_win_pct, team_talent), is.finite))
+if (nrow(model_data) >= 10L &&
+    all(map_lgl(model_data[c("funding_millions", "prior_win_pct", "team_talent")],
+                ~ sd(.x) > 0))) {
+  simple <- lm(win_pct ~ funding_millions, data = model_data)
+  adjusted <- lm(win_pct ~ funding_millions + prior_win_pct + team_talent,
+                 data = model_data)
+  print(summary(simple))
+  print(summary(adjusted))
+  model_summary <- tibble(
+    model = c("Simple", "Adjusted"),
+    n = c(nobs(simple), nobs(adjusted)),
+    funding_coefficient = c(coef(simple)[["funding_millions"]],
+                            coef(adjusted)[["funding_millions"]]),
+    r_squared = c(summary(simple)$r.squared, summary(adjusted)$r.squared)
+  )
+  knitr::kable(model_summary, digits = 4)
+  write_csv(model_summary, file.path(processed_dir, "regression_summary.csv"))
+  model_results <- model_data |>
+    transmute(team_id, season, predicted_win_pct = fitted(adjusted),
+              performance_residual = resid(adjusted))
+  write_csv(model_results, file.path(processed_dir, "model_results.csv"))
+} else {
+  message("Insufficient complete cases or predictor variation for adjusted comparison.")
+}
+```
+
+## Interpretation and release
+
+Use the validation table, source verification, and game-count review before
+presenting findings. The data support descriptive associations in this sample;
+they cannot establish that NIL spending causes success. Funding potential
+is not actual spending, and efficiency ratios are not financial returns.
+
+Use football_final.csv as the Tableau data source after resolving material
+review flags. The summary tables are supplementary and do not replace the
+team-level file.
