@@ -1,0 +1,763 @@
+<?xml version='1.0' encoding='utf-8'?>
+<workbook original-version="18.1" version="18.1" source-platform="mac" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <preferences />
+  <datasources>
+    <datasource caption="2025 Football" inline="true" name="textscan.nil2025" version="18.1">
+      <connection class="textscan" directory="Data" filename="football_final.csv" password="" server="">
+        <relation name="football_final.csv" table="[football_final#csv]" type="table">
+          <columns gridOrigin="A1" header="yes" outcome="6">
+            <column datatype="string" name="team_id" ordinal="0" />
+            <column datatype="string" name="team" ordinal="1" />
+            <column datatype="string" name="conference" ordinal="2" />
+            <column datatype="integer" name="season" ordinal="3" />
+            <column datatype="integer" name="funding_rank" ordinal="4" />
+            <column datatype="integer" name="estimated_collective_funding" ordinal="5" />
+            <column datatype="real" name="funding_millions" ordinal="6" />
+            <column datatype="string" name="spending_type" ordinal="7" />
+            <column datatype="string" name="spending_source" ordinal="8" />
+            <column datatype="integer" name="games_played" ordinal="9" />
+            <column datatype="integer" name="wins" ordinal="10" />
+            <column datatype="integer" name="losses" ordinal="11" />
+            <column datatype="integer" name="ties" ordinal="12" />
+            <column datatype="real" name="win_pct" ordinal="13" />
+            <column datatype="real" name="prior_win_pct" ordinal="14" />
+            <column datatype="real" name="win_pct_change" ordinal="15" />
+            <column datatype="integer" name="prior_wins" ordinal="16" />
+            <column datatype="integer" name="prior_losses" ordinal="17" />
+            <column datatype="integer" name="prior_games_played" ordinal="18" />
+            <column datatype="integer" name="win_change" ordinal="19" />
+            <column datatype="real" name="points_per_game" ordinal="20" />
+            <column datatype="real" name="points_allowed_per_game" ordinal="21" />
+            <column datatype="real" name="point_differential" ordinal="22" />
+            <column datatype="real" name="team_talent" ordinal="23" />
+            <column datatype="integer" name="recruiting_rank" ordinal="24" />
+            <column datatype="real" name="recruiting_score" ordinal="25" />
+            <column datatype="integer" name="recruits" ordinal="26" />
+            <column datatype="real" name="cost_per_win" ordinal="27" />
+            <column datatype="real" name="wins_per_million" ordinal="28" />
+            <column datatype="integer" name="performance_rank" ordinal="29" />
+            <column datatype="integer" name="funding_rank_minus_performance_rank" ordinal="30" />
+            <column datatype="string" name="school_label" ordinal="31" />
+            <column datatype="string" name="mascot" ordinal="32" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[team_id]" role="dimension" type="nominal" caption="Team Id" />
+      <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
+      <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
+      <column datatype="integer" name="[season]" role="dimension" type="nominal" caption="Season" />
+      <column datatype="integer" name="[funding_rank]" role="measure" type="quantitative" caption="Funding Rank" />
+      <column datatype="integer" name="[estimated_collective_funding]" role="measure" type="quantitative" caption="Estimated Collective Funding" />
+      <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+      <column datatype="string" name="[spending_type]" role="dimension" type="nominal" caption="Spending Type" />
+      <column datatype="string" name="[spending_source]" role="dimension" type="nominal" caption="Spending Source" />
+      <column datatype="integer" name="[games_played]" role="measure" type="quantitative" caption="Games Played" />
+      <column datatype="integer" name="[wins]" role="measure" type="quantitative" caption="Wins" />
+      <column datatype="integer" name="[losses]" role="measure" type="quantitative" caption="Losses" />
+      <column datatype="integer" name="[ties]" role="measure" type="quantitative" caption="Ties" />
+      <column datatype="real" name="[win_pct]" role="measure" type="quantitative" caption="Win Pct" default-format="p0.0%" />
+      <column datatype="real" name="[prior_win_pct]" role="measure" type="quantitative" caption="Prior Win Pct" default-format="p0.0%" />
+      <column datatype="real" name="[win_pct_change]" role="measure" type="quantitative" caption="Win Pct Change" default-format="p0.0%" />
+      <column datatype="integer" name="[prior_wins]" role="measure" type="quantitative" caption="Prior Wins" />
+      <column datatype="integer" name="[prior_losses]" role="measure" type="quantitative" caption="Prior Losses" />
+      <column datatype="integer" name="[prior_games_played]" role="measure" type="quantitative" caption="Prior Games Played" />
+      <column datatype="integer" name="[win_change]" role="measure" type="quantitative" caption="Win Change" />
+      <column datatype="real" name="[points_per_game]" role="measure" type="quantitative" caption="Points Per Game" />
+      <column datatype="real" name="[points_allowed_per_game]" role="measure" type="quantitative" caption="Points Allowed Per Game" />
+      <column datatype="real" name="[point_differential]" role="measure" type="quantitative" caption="Point Differential" />
+      <column datatype="real" name="[team_talent]" role="measure" type="quantitative" caption="Team Talent" />
+      <column datatype="integer" name="[recruiting_rank]" role="measure" type="quantitative" caption="Recruiting Rank" />
+      <column datatype="real" name="[recruiting_score]" role="measure" type="quantitative" caption="Recruiting Score" />
+      <column datatype="integer" name="[recruits]" role="measure" type="quantitative" caption="Recruits" />
+      <column datatype="real" name="[cost_per_win]" role="measure" type="quantitative" caption="Cost Per Win" />
+      <column datatype="real" name="[wins_per_million]" role="measure" type="quantitative" caption="Wins Per Million" />
+      <column datatype="integer" name="[performance_rank]" role="measure" type="quantitative" caption="Performance Rank" />
+      <column datatype="integer" name="[funding_rank_minus_performance_rank]" role="measure" type="quantitative" caption="Funding Rank Minus Performance Rank" />
+      <column datatype="string" name="[school_label]" role="dimension" type="nominal" caption="School Label" />
+      <column datatype="string" name="[mascot]" role="dimension" type="nominal" caption="Mascot" />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Estimated funding by program">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Estimated funding by program</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="2025 Football" name="textscan.nil2025" />
+          </datasources>
+          <datasource-dependencies datasource="textscan.nil2025">
+            <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
+            <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
+            <column-instance column="[funding_millions]" derivation="Sum" name="[sum:funding_millions:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[team]" derivation="None" name="[none:team:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <computed-sort column="[textscan.nil2025].[none:team:nk]" direction="DESC" using="[textscan.nil2025].[sum:funding_millions:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="cell">
+            <format attr="font-family" value="Tableau Book" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[textscan.nil2025].[none:conference:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[none:team:nk]</rows>
+        <cols>[textscan.nil2025].[sum:funding_millions:qk]</cols>
+      </table>
+      <simple-id uuid="{D454C141-1ABC-47DE-99E7-EA88AB3AAEB5}" />
+    </worksheet>
+    <worksheet name="Funding versus winning">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Funding versus winning</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="2025 Football" name="textscan.nil2025" />
+          </datasources>
+          <datasource-dependencies datasource="textscan.nil2025">
+            <column datatype="real" name="[win_pct]" role="measure" type="quantitative" caption="Win Pct" default-format="p0.0%" />
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
+            <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
+            <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
+            <column-instance column="[funding_millions]" derivation="Avg" name="[avg:funding_millions:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[team]" derivation="None" name="[none:team:nk]" pivot="key" type="nominal" />
+            <column-instance column="[win_pct]" derivation="Avg" name="[avg:win_pct:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="cell">
+            <format attr="font-family" value="Tableau Book" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Circle" />
+            <encodings>
+              <color column="[textscan.nil2025].[none:conference:nk]" />
+              <lod column="[textscan.nil2025].[none:team:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[avg:win_pct:qk]</rows>
+        <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
+      </table>
+      <simple-id uuid="{2FD36479-4074-47C1-9111-3778182B2F8F}" />
+    </worksheet>
+    <worksheet name="Wins per million by program">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Wins per million by program</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="2025 Football" name="textscan.nil2025" />
+          </datasources>
+          <datasource-dependencies datasource="textscan.nil2025">
+            <column datatype="real" name="[wins_per_million]" role="measure" type="quantitative" caption="Wins Per Million" />
+            <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
+            <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
+            <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
+            <column-instance column="[team]" derivation="None" name="[none:team:nk]" pivot="key" type="nominal" />
+            <column-instance column="[wins_per_million]" derivation="Avg" name="[avg:wins_per_million:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <computed-sort column="[textscan.nil2025].[none:team:nk]" direction="DESC" using="[textscan.nil2025].[avg:wins_per_million:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="cell">
+            <format attr="font-family" value="Tableau Book" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[textscan.nil2025].[none:conference:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[none:team:nk]</rows>
+        <cols>[textscan.nil2025].[avg:wins_per_million:qk]</cols>
+      </table>
+      <simple-id uuid="{64022EA4-1212-4B4D-A4B5-A0A17353AF26}" />
+    </worksheet>
+    <worksheet name="Average funding by conference">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Average funding by conference</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="2025 Football" name="textscan.nil2025" />
+          </datasources>
+          <datasource-dependencies datasource="textscan.nil2025">
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
+            <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
+            <column-instance column="[funding_millions]" derivation="Avg" name="[avg:funding_millions:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <computed-sort column="[textscan.nil2025].[none:conference:nk]" direction="DESC" using="[textscan.nil2025].[avg:funding_millions:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="cell">
+            <format attr="font-family" value="Tableau Book" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[textscan.nil2025].[none:conference:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[none:conference:nk]</rows>
+        <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
+      </table>
+      <simple-id uuid="{AB306EE6-93C5-4627-B2F6-170503D0C4C7}" />
+    </worksheet>
+    <worksheet name="Average win rate by conference">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Average win rate by conference</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="2025 Football" name="textscan.nil2025" />
+          </datasources>
+          <datasource-dependencies datasource="textscan.nil2025">
+            <column datatype="real" name="[win_pct]" role="measure" type="quantitative" caption="Win Pct" default-format="p0.0%" />
+            <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
+            <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
+            <column-instance column="[win_pct]" derivation="Avg" name="[avg:win_pct:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <computed-sort column="[textscan.nil2025].[none:conference:nk]" direction="DESC" using="[textscan.nil2025].[avg:win_pct:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="cell">
+            <format attr="font-family" value="Tableau Book" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[textscan.nil2025].[none:conference:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[none:conference:nk]</rows>
+        <cols>[textscan.nil2025].[avg:win_pct:qk]</cols>
+      </table>
+      <simple-id uuid="{0D4CBD24-326E-4DF5-819B-0F4E4D8276F6}" />
+    </worksheet>
+    <worksheet name="Funding versus roster talent">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Funding versus roster talent</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="2025 Football" name="textscan.nil2025" />
+          </datasources>
+          <datasource-dependencies datasource="textscan.nil2025">
+            <column datatype="real" name="[team_talent]" role="measure" type="quantitative" caption="Team Talent" />
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
+            <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
+            <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
+            <column-instance column="[funding_millions]" derivation="Avg" name="[avg:funding_millions:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[team]" derivation="None" name="[none:team:nk]" pivot="key" type="nominal" />
+            <column-instance column="[team_talent]" derivation="Avg" name="[avg:team_talent:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="cell">
+            <format attr="font-family" value="Tableau Book" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Circle" />
+            <encodings>
+              <color column="[textscan.nil2025].[none:conference:nk]" />
+              <lod column="[textscan.nil2025].[none:team:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[avg:team_talent:qk]</rows>
+        <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
+      </table>
+      <simple-id uuid="{0F9AC55F-30B3-4907-835C-627A03F4369D}" />
+    </worksheet>
+    <worksheet name="Funding versus recruiting score">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Funding versus recruiting score</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="2025 Football" name="textscan.nil2025" />
+          </datasources>
+          <datasource-dependencies datasource="textscan.nil2025">
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
+            <column datatype="real" name="[recruiting_score]" role="measure" type="quantitative" caption="Recruiting Score" />
+            <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
+            <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
+            <column-instance column="[funding_millions]" derivation="Avg" name="[avg:funding_millions:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[recruiting_score]" derivation="Avg" name="[avg:recruiting_score:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[team]" derivation="None" name="[none:team:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="cell">
+            <format attr="font-family" value="Tableau Book" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Circle" />
+            <encodings>
+              <color column="[textscan.nil2025].[none:conference:nk]" />
+              <lod column="[textscan.nil2025].[none:team:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[avg:recruiting_score:qk]</rows>
+        <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
+      </table>
+      <simple-id uuid="{47A5A6F8-1469-4AAF-A789-7E2DF3BDAB2D}" />
+    </worksheet>
+    <worksheet name="Funding versus improvement">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Funding versus improvement</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="2025 Football" name="textscan.nil2025" />
+          </datasources>
+          <datasource-dependencies datasource="textscan.nil2025">
+            <column datatype="real" name="[win_pct_change]" role="measure" type="quantitative" caption="Win Pct Change" default-format="p0.0%" />
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
+            <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
+            <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
+            <column-instance column="[funding_millions]" derivation="Avg" name="[avg:funding_millions:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[team]" derivation="None" name="[none:team:nk]" pivot="key" type="nominal" />
+            <column-instance column="[win_pct_change]" derivation="Avg" name="[avg:win_pct_change:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="cell">
+            <format attr="font-family" value="Tableau Book" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Circle" />
+            <encodings>
+              <color column="[textscan.nil2025].[none:conference:nk]" />
+              <lod column="[textscan.nil2025].[none:team:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[avg:win_pct_change:qk]</rows>
+        <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
+      </table>
+      <simple-id uuid="{E2D2E645-EB11-409D-BF91-6DC5C42477A9}" />
+    </worksheet>
+    <worksheet name="Performance relative to funding rank">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Performance relative to funding rank</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="2025 Football" name="textscan.nil2025" />
+          </datasources>
+          <datasource-dependencies datasource="textscan.nil2025">
+            <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
+            <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
+            <column datatype="integer" name="[funding_rank_minus_performance_rank]" role="measure" type="quantitative" caption="Funding Rank Minus Performance Rank" />
+            <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
+            <column-instance column="[funding_rank_minus_performance_rank]" derivation="Avg" name="[avg:funding_rank_minus_performance_rank:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[team]" derivation="None" name="[none:team:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <computed-sort column="[textscan.nil2025].[none:team:nk]" direction="DESC" using="[textscan.nil2025].[avg:funding_rank_minus_performance_rank:qk]" />
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="cell">
+            <format attr="font-family" value="Tableau Book" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Bar" />
+            <encodings>
+              <color column="[textscan.nil2025].[none:conference:nk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[none:team:nk]</rows>
+        <cols>[textscan.nil2025].[avg:funding_rank_minus_performance_rank:qk]</cols>
+      </table>
+      <simple-id uuid="{D15D24B3-489B-4B46-A580-AE93CFDE9967}" />
+    </worksheet>
+    <worksheet name="Total funding ($M)">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Total funding ($M)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="2025 Football" name="textscan.nil2025" />
+          </datasources>
+          <datasource-dependencies datasource="textscan.nil2025">
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column-instance column="[funding_millions]" derivation="Sum" name="[sum:funding_millions:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="cell">
+            <format attr="font-family" value="Tableau Book" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[textscan.nil2025].[sum:funding_millions:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{D75D76E6-A21E-4A00-9AAB-E1C9E4A22473}" />
+    </worksheet>
+    <worksheet name="Average funding ($M)">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Average funding ($M)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="2025 Football" name="textscan.nil2025" />
+          </datasources>
+          <datasource-dependencies datasource="textscan.nil2025">
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column-instance column="[funding_millions]" derivation="Avg" name="[avg:funding_millions:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="cell">
+            <format attr="font-family" value="Tableau Book" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[textscan.nil2025].[avg:funding_millions:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{1D899057-C7FC-459A-B5AC-A64E28BD6712}" />
+    </worksheet>
+    <worksheet name="Average win rate">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Average win rate</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="2025 Football" name="textscan.nil2025" />
+          </datasources>
+          <datasource-dependencies datasource="textscan.nil2025">
+            <column datatype="real" name="[win_pct]" role="measure" type="quantitative" caption="Win Pct" default-format="p0.0%" />
+            <column-instance column="[win_pct]" derivation="Avg" name="[avg:win_pct:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="cell">
+            <format attr="font-family" value="Tableau Book" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Text" />
+            <encodings>
+              <text column="[textscan.nil2025].[avg:win_pct:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-labels-show" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{21C20779-0151-4659-8908-86201C928852}" />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="01 | Does money buy wins?">
+      <style />
+      <size maxwidth="1300" maxheight="900" minwidth="1300" minheight="900" />
+      <zones>
+        <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
+          <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
+            <formatted-text>
+              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">01 | Does money buy wins?
+</run>
+              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">ISA 401 • Fall 2026 • Team [number] • Ethan Williams and [teammates] | 25 selected programs, 2025</run>
+            </formatted-text>
+          </zone>
+          <zone id="3" name="Estimated funding by program" x="1500" y="26000" w="47000" h="72500" />
+          <zone id="4" name="Funding versus winning" x="50000" y="26000" w="48500" h="72500" />
+          <zone id="5" name="Total funding ($M)" x="1500" y="13000" w="31000" h="11500" />
+          <zone id="6" name="Average funding ($M)" x="34500" y="13000" w="31000" h="11500" />
+          <zone id="7" name="Average win rate" x="67500" y="13000" w="31000" h="11500" />
+        </zone>
+      </zones>
+      <simple-id uuid="{760C87BD-4041-4941-BD6E-F9B5653B96A8}" />
+    </dashboard>
+    <dashboard name="02 | Funding efficiency">
+      <style />
+      <size maxwidth="1300" maxheight="900" minwidth="1300" minheight="900" />
+      <zones>
+        <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
+          <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
+            <formatted-text>
+              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">02 | Funding efficiency
+</run>
+              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">Estimated funding potential is not actual spending. Ratios are descriptive, not financial returns.</run>
+            </formatted-text>
+          </zone>
+          <zone id="3" name="Wins per million by program" x="1500" y="13000" w="48500" h="85000" />
+          <zone id="4" name="Performance relative to funding rank" x="51500" y="13000" w="47000" h="85000" />
+        </zone>
+      </zones>
+      <simple-id uuid="{CB842242-C269-46B4-B5A3-2BFBE8D240AC}" />
+    </dashboard>
+    <dashboard name="03 | Conference comparison">
+      <style />
+      <size maxwidth="1300" maxheight="900" minwidth="1300" minheight="900" />
+      <zones>
+        <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
+          <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
+            <formatted-text>
+              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">03 | Conference comparison
+</run>
+              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">Only the sampled teams: SEC 12, Big Ten 9, ACC 4.</run>
+            </formatted-text>
+          </zone>
+          <zone id="3" name="Average funding by conference" x="1500" y="15000" w="48000" h="80000" />
+          <zone id="4" name="Average win rate by conference" x="51000" y="15000" w="47500" h="80000" />
+        </zone>
+      </zones>
+      <simple-id uuid="{36B62B42-1237-41DA-B947-523AA7E1DA23}" />
+    </dashboard>
+    <dashboard name="04 | Funding and talent">
+      <style />
+      <size maxwidth="1300" maxheight="900" minwidth="1300" minheight="900" />
+      <zones>
+        <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
+          <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
+            <formatted-text>
+              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">04 | Funding and talent
+</run>
+              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">Pearson r: roster talent 0.677; recruiting score 0.644. Associations do not establish causation.</run>
+            </formatted-text>
+          </zone>
+          <zone id="3" name="Funding versus roster talent" x="1500" y="15000" w="48000" h="80000" />
+          <zone id="4" name="Funding versus recruiting score" x="51000" y="15000" w="47500" h="80000" />
+        </zone>
+      </zones>
+      <simple-id uuid="{C205AB11-167D-46E5-85AF-FA8DF6314B34}" />
+    </dashboard>
+    <dashboard name="05 | Does funding predict improvement?">
+      <style />
+      <size maxwidth="1300" maxheight="900" minwidth="1300" minheight="900" />
+      <zones>
+        <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
+          <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
+            <formatted-text>
+              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">05 | Does funding predict improvement?
+</run>
+              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">Pearson r: year-over-year win percentage change 0.093. Selected sample; not actual NIL payments.</run>
+            </formatted-text>
+          </zone>
+          <zone id="3" name="Funding versus improvement" x="1500" y="15000" w="97000" h="80000" />
+        </zone>
+      </zones>
+      <simple-id uuid="{C4134510-AAAE-4967-98AE-FEA56352EEB0}" />
+    </dashboard>
+  </dashboards>
+  <windows saved-dpi-scale-factor="1.0" source-height="900">
+    <window class="worksheet" name="Estimated funding by program">
+      <viewpoints />
+    </window>
+    <window class="worksheet" name="Funding versus winning">
+      <viewpoints />
+    </window>
+    <window class="worksheet" name="Wins per million by program">
+      <viewpoints />
+    </window>
+    <window class="worksheet" name="Average funding by conference">
+      <viewpoints />
+    </window>
+    <window class="worksheet" name="Average win rate by conference">
+      <viewpoints />
+    </window>
+    <window class="worksheet" name="Funding versus roster talent">
+      <viewpoints />
+    </window>
+    <window class="worksheet" name="Funding versus recruiting score">
+      <viewpoints />
+    </window>
+    <window class="worksheet" name="Funding versus improvement">
+      <viewpoints />
+    </window>
+    <window class="worksheet" name="Performance relative to funding rank">
+      <viewpoints />
+    </window>
+    <window class="worksheet" name="Total funding ($M)">
+      <viewpoints />
+    </window>
+    <window class="worksheet" name="Average funding ($M)">
+      <viewpoints />
+    </window>
+    <window class="worksheet" name="Average win rate">
+      <viewpoints />
+    </window>
+    <window class="dashboard" name="01 | Does money buy wins?" />
+    <window class="dashboard" name="02 | Funding efficiency" />
+    <window class="dashboard" name="03 | Conference comparison" />
+    <window class="dashboard" name="04 | Funding and talent" />
+    <window class="dashboard" name="05 | Does funding predict improvement?" />
+  </windows>
+</workbook>

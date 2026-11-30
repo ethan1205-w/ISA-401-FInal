@@ -11,6 +11,7 @@ Miami University — Farmer School of Business
 |---|---|
 | Dashboard (Tableau Public) | Pending publication of the final Story |
 | Recorded technical presentation (YouTube, unlisted) | Pending |
+| Editable Tableau workbook (local copy) | [Packaged workbook](tableau/NIL_Football.twbx) · [Unpackaged workbook](tableau/NIL_Football.twb) |
 | This repository | [GitHub](https://github.com/ethan1205-w/ISA-401-FInal) |
 
 ## Team
@@ -57,7 +58,7 @@ Raw files are generated in data/raw/; cleaned, merged and validation outputs are
 2. Install the packages used in the notebooks: tidyverse, rvest, httr2, janitor, jsonlite, rmarkdown and knitr. Record the exact R and package versions used by the team with sessionInfo() before final submission.
 3. Obtain a [CollegeFootballData API key](https://collegefootballdata.com/key). In the project-root .Renviron file, set CFBD_API_KEY to your own key and restart RStudio. Never commit credentials.
 4. Knit the four R Markdown notebooks in numerical order, 01 through 04. Review the unmatched-school, duplicate-key, join and game-count audits.
-5. After validation and independent source checks, import data/processed/football_final.csv into Tableau. Use the team-season file for the main visuals. Publish the completed Story to Tableau Public and add the link under Submission.
+5. After validation and independent source checks, open tableau/NIL_Football.twbx (includes the data) or import data/processed/football_final.csv into Tableau. The unpackaged workbook uses tableau/Data/football_final.csv. Use the team-season file for the main visuals. Publish the completed Story to Tableau Public and add the link under Submission.
 6. The source websites can change. If acquisition fails, review the diagnostic output rather than bypassing validation.
 
 ## The Final Dataset
