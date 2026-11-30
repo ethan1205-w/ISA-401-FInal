@@ -48,14 +48,14 @@
       <column datatype="integer" name="[season]" role="dimension" type="nominal" caption="Season" />
       <column datatype="integer" name="[funding_rank]" role="measure" type="quantitative" caption="Funding Rank" />
       <column datatype="integer" name="[estimated_collective_funding]" role="measure" type="quantitative" caption="Estimated Collective Funding" />
-      <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+      <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Estimated Collective Funding ($M)" />
       <column datatype="string" name="[spending_type]" role="dimension" type="nominal" caption="Spending Type" />
       <column datatype="string" name="[spending_source]" role="dimension" type="nominal" caption="Spending Source" />
       <column datatype="integer" name="[games_played]" role="measure" type="quantitative" caption="Games Played" />
       <column datatype="integer" name="[wins]" role="measure" type="quantitative" caption="Wins" />
       <column datatype="integer" name="[losses]" role="measure" type="quantitative" caption="Losses" />
       <column datatype="integer" name="[ties]" role="measure" type="quantitative" caption="Ties" />
-      <column datatype="real" name="[win_pct]" role="measure" type="quantitative" caption="Win Pct" default-format="p0.0%" />
+      <column datatype="real" name="[win_pct]" role="measure" type="quantitative" caption="2025 Winning Percentage" default-format="p0.0%" />
       <column datatype="real" name="[prior_win_pct]" role="measure" type="quantitative" caption="Prior Win Pct" default-format="p0.0%" />
       <column datatype="real" name="[win_pct_change]" role="measure" type="quantitative" caption="Win Pct Change" default-format="p0.0%" />
       <column datatype="integer" name="[prior_wins]" role="measure" type="quantitative" caption="Prior Wins" />
@@ -94,7 +94,7 @@
           <datasource-dependencies datasource="textscan.nil2025">
             <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
             <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
-            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Estimated Collective Funding ($M)" />
             <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
             <column-instance column="[funding_millions]" derivation="Sum" name="[sum:funding_millions:qk]" pivot="key" type="quantitative" />
             <column-instance column="[team]" derivation="None" name="[none:team:nk]" pivot="key" type="nominal" />
@@ -114,7 +114,9 @@
             <mark class="Bar" />
             <encodings>
               <color column="[textscan.nil2025].[none:conference:nk]" />
+              <text column="[textscan.nil2025].[sum:funding_millions:qk]" />
             </encodings>
+            <style><style-rule element="mark"><format attr="mark-labels-show" value="true" /></style-rule></style>
           </pane>
         </panes>
         <rows>[textscan.nil2025].[none:team:nk]</rows>
@@ -135,8 +137,8 @@
             <datasource caption="2025 Football" name="textscan.nil2025" />
           </datasources>
           <datasource-dependencies datasource="textscan.nil2025">
-            <column datatype="real" name="[win_pct]" role="measure" type="quantitative" caption="Win Pct" default-format="p0.0%" />
-            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column datatype="real" name="[win_pct]" role="measure" type="quantitative" caption="2025 Winning Percentage" default-format="p0.0%" />
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Estimated Collective Funding ($M)" />
             <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
             <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
             <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
@@ -224,7 +226,7 @@
             <datasource caption="2025 Football" name="textscan.nil2025" />
           </datasources>
           <datasource-dependencies datasource="textscan.nil2025">
-            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Estimated Collective Funding ($M)" />
             <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
             <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
             <column-instance column="[funding_millions]" derivation="Avg" name="[avg:funding_millions:qk]" pivot="key" type="quantitative" />
@@ -265,7 +267,7 @@
             <datasource caption="2025 Football" name="textscan.nil2025" />
           </datasources>
           <datasource-dependencies datasource="textscan.nil2025">
-            <column datatype="real" name="[win_pct]" role="measure" type="quantitative" caption="Win Pct" default-format="p0.0%" />
+            <column datatype="real" name="[win_pct]" role="measure" type="quantitative" caption="2025 Winning Percentage" default-format="p0.0%" />
             <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
             <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
             <column-instance column="[win_pct]" derivation="Avg" name="[avg:win_pct:qk]" pivot="key" type="quantitative" />
@@ -307,7 +309,7 @@
           </datasources>
           <datasource-dependencies datasource="textscan.nil2025">
             <column datatype="real" name="[team_talent]" role="measure" type="quantitative" caption="Team Talent" />
-            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Estimated Collective Funding ($M)" />
             <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
             <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
             <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
@@ -352,7 +354,7 @@
             <datasource caption="2025 Football" name="textscan.nil2025" />
           </datasources>
           <datasource-dependencies datasource="textscan.nil2025">
-            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Estimated Collective Funding ($M)" />
             <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
             <column datatype="real" name="[recruiting_score]" role="measure" type="quantitative" caption="Recruiting Score" />
             <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
@@ -399,7 +401,7 @@
           </datasources>
           <datasource-dependencies datasource="textscan.nil2025">
             <column datatype="real" name="[win_pct_change]" role="measure" type="quantitative" caption="Win Pct Change" default-format="p0.0%" />
-            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Estimated Collective Funding ($M)" />
             <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
             <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
             <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
@@ -477,7 +479,7 @@
       <layout-options>
         <title>
           <formatted-text>
-            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Total funding ($M)</run>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Total Estimated Funding ($M)</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -487,7 +489,7 @@
             <datasource caption="2025 Football" name="textscan.nil2025" />
           </datasources>
           <datasource-dependencies datasource="textscan.nil2025">
-            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Estimated Collective Funding ($M)" />
             <column-instance column="[funding_millions]" derivation="Sum" name="[sum:funding_millions:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
           <aggregation value="true" />
@@ -509,6 +511,11 @@
             <style>
               <style-rule element="mark">
                 <format attr="mark-labels-show" value="true" />
+                <format attr="font-size" value="32" />
+                <format attr="font-weight" value="bold" />
+                <format attr="font-color" value="#17364D" />
+                <format attr="text-align" value="center" />
+                <format attr="vertical-align" value="middle" />
               </style-rule>
             </style>
           </pane>
@@ -521,7 +528,7 @@
       <layout-options>
         <title>
           <formatted-text>
-            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Average funding ($M)</run>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Average Estimated Funding ($M)</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -531,7 +538,7 @@
             <datasource caption="2025 Football" name="textscan.nil2025" />
           </datasources>
           <datasource-dependencies datasource="textscan.nil2025">
-            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Funding Millions" />
+            <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Estimated Collective Funding ($M)" />
             <column-instance column="[funding_millions]" derivation="Avg" name="[avg:funding_millions:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
           <aggregation value="true" />
@@ -553,6 +560,11 @@
             <style>
               <style-rule element="mark">
                 <format attr="mark-labels-show" value="true" />
+                <format attr="font-size" value="32" />
+                <format attr="font-weight" value="bold" />
+                <format attr="font-color" value="#17364D" />
+                <format attr="text-align" value="center" />
+                <format attr="vertical-align" value="middle" />
               </style-rule>
             </style>
           </pane>
@@ -565,7 +577,7 @@
       <layout-options>
         <title>
           <formatted-text>
-            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Average win rate</run>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Average Winning Percentage</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -575,7 +587,7 @@
             <datasource caption="2025 Football" name="textscan.nil2025" />
           </datasources>
           <datasource-dependencies datasource="textscan.nil2025">
-            <column datatype="real" name="[win_pct]" role="measure" type="quantitative" caption="Win Pct" default-format="p0.0%" />
+            <column datatype="real" name="[win_pct]" role="measure" type="quantitative" caption="2025 Winning Percentage" default-format="p0.0%" />
             <column-instance column="[win_pct]" derivation="Avg" name="[avg:win_pct:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
           <aggregation value="true" />
@@ -597,6 +609,11 @@
             <style>
               <style-rule element="mark">
                 <format attr="mark-labels-show" value="true" />
+                <format attr="font-size" value="32" />
+                <format attr="font-weight" value="bold" />
+                <format attr="font-color" value="#17364D" />
+                <format attr="text-align" value="center" />
+                <format attr="vertical-align" value="middle" />
               </style-rule>
             </style>
           </pane>
@@ -613,18 +630,27 @@
       <datasources><datasource caption="2025 Football" name="textscan.nil2025" /></datasources>
       <zones>
         <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
-          <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
+          <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="12500">
             <formatted-text>
-              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">01 | Does money buy wins?
+              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">Does Money Buy Wins?
+</run>
+              <run fontname="Tableau Medium" fontsize="15" fontcolor="#17364D">The Economics of NIL in College Football
 </run>
               <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">ISA 401 • Fall 2026 • Team 20 • Ethan Williams and Ryan Chaney | 25 selected programs, 2025</run>
             </formatted-text>
           </zone>
-          <zone id="3" name="Estimated funding by program" x="1500" y="26000" w="47000" h="72500" />
-          <zone id="4" name="Funding versus winning" x="50000" y="26000" w="48500" h="72500" />
-          <zone id="5" name="Total funding ($M)" x="1500" y="13000" w="31000" h="11500" />
-          <zone id="6" name="Average funding ($M)" x="34500" y="13000" w="31000" h="11500" />
-          <zone id="7" name="Average win rate" x="67500" y="13000" w="31000" h="11500" />
+          <zone id="3" name="Estimated funding by program" x="1500" y="30000" w="47000" h="60000" />
+          <zone id="4" name="Funding versus winning" x="50000" y="30000" w="48500" h="60000" />
+          <zone id="5" name="Total funding ($M)" x="1500" y="14500" w="31000" h="10500" />
+          <zone id="6" name="Average funding ($M)" x="34500" y="14500" w="31000" h="10500" />
+          <zone id="7" name="Average win rate" x="67500" y="14500" w="31000" h="10500" />
+          <zone id="8" type-v2="text" x="1500" y="26000" w="97000" h="3500">
+            <formatted-text><run fontname="Tableau Medium" fontsize="11" fontcolor="#E94B50">● SEC   </run><run fontname="Tableau Medium" fontsize="11" fontcolor="#F28E00">● Big Ten   </run><run fontname="Tableau Medium" fontsize="11" fontcolor="#3678A8">● ACC</run></formatted-text>
+          </zone>
+          <zone id="9" type-v2="text" x="1500" y="91000" w="97000" h="8500">
+            <formatted-text><run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Key takeaway: Funding alone explains approximately 15% of the variation in winning percentage (r = 0.384).</run><run fontname="Tableau Book" fontsize="10" fontcolor="#516577"> 
+Estimated collective funding potential, not actual NIL expenditures. Selected sample of 25 programs; association is not causation.</run></formatted-text>
+          </zone>
         </zone>
       </zones>
 
