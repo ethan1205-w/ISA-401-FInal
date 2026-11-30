@@ -65,9 +65,9 @@
       <column datatype="real" name="[points_per_game]" role="measure" type="quantitative" caption="Points Per Game" />
       <column datatype="real" name="[points_allowed_per_game]" role="measure" type="quantitative" caption="Points Allowed Per Game" />
       <column datatype="real" name="[point_differential]" role="measure" type="quantitative" caption="Point Differential" />
-      <column datatype="real" name="[team_talent]" role="measure" type="quantitative" caption="Team Talent" />
+      <column datatype="real" name="[team_talent]" role="measure" type="quantitative" caption="Roster Talent Score (CFBD)" />
       <column datatype="integer" name="[recruiting_rank]" role="measure" type="quantitative" caption="Recruiting Rank" />
-      <column datatype="real" name="[recruiting_score]" role="measure" type="quantitative" caption="Recruiting Score" />
+      <column datatype="real" name="[recruiting_score]" role="measure" type="quantitative" caption="Recruiting Class Score (CFBTrack)" />
       <column datatype="integer" name="[recruits]" role="measure" type="quantitative" caption="Recruits" />
       <column datatype="real" name="[cost_per_win]" role="measure" type="quantitative" caption="Cost Per Win" />
       <column datatype="real" name="[wins_per_million]" role="measure" type="quantitative" caption="Wins per $1M of Estimated Funding" />
@@ -304,7 +304,7 @@
       <layout-options>
         <title>
           <formatted-text>
-            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Funding versus roster talent</run>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Funding and roster talent | r = 0.677</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -314,7 +314,7 @@
             <datasource caption="2025 Football" name="textscan.nil2025" />
           </datasources>
           <datasource-dependencies datasource="textscan.nil2025">
-            <column datatype="real" name="[team_talent]" role="measure" type="quantitative" caption="Team Talent" />
+            <column datatype="real" name="[team_talent]" role="measure" type="quantitative" caption="Roster Talent Score (CFBD)" />
             <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Estimated Collective Funding ($M)" />
             <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
             <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
@@ -350,7 +350,7 @@
       <layout-options>
         <title>
           <formatted-text>
-            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Funding versus recruiting score</run>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Funding and recruiting class score | r = 0.644</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -362,7 +362,7 @@
           <datasource-dependencies datasource="textscan.nil2025">
             <column datatype="real" name="[funding_millions]" role="measure" type="quantitative" caption="Estimated Collective Funding ($M)" />
             <column datatype="string" name="[conference]" role="dimension" type="nominal" caption="Conference" />
-            <column datatype="real" name="[recruiting_score]" role="measure" type="quantitative" caption="Recruiting Score" />
+            <column datatype="real" name="[recruiting_score]" role="measure" type="quantitative" caption="Recruiting Class Score (CFBTrack)" />
             <column datatype="string" name="[team]" role="dimension" type="nominal" caption="Team" />
             <column-instance column="[conference]" derivation="None" name="[none:conference:nk]" pivot="key" type="nominal" />
             <column-instance column="[funding_millions]" derivation="Avg" name="[avg:funding_millions:qk]" pivot="key" type="quantitative" />
@@ -720,13 +720,20 @@ These averages describe the 25 selected programs only, not entire conferences. F
         <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
           <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
             <formatted-text>
-              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">04 | Funding and talent
+              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">Funding Is More Closely Associated with Talent Than Wins
 </run>
-              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">Pearson r: roster talent 0.677; recruiting score 0.644. Associations do not establish causation.</run>
+              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">Roster talent and incoming recruiting class quality | 25 selected programs, 2025</run>
             </formatted-text>
           </zone>
-          <zone id="3" name="Funding versus roster talent" x="1500" y="15000" w="48000" h="80000" />
-          <zone id="4" name="Funding versus recruiting score" x="51000" y="15000" w="47500" h="80000" />
+          <zone id="3" name="Funding versus roster talent" x="1500" y="18000" w="48000" h="71000" />
+          <zone id="4" name="Funding versus recruiting score" x="51000" y="18000" w="47500" h="71000" />
+          <zone id="5" type-v2="text" x="1500" y="12500" w="97000" h="4500">
+            <formatted-text><run fontname="Tableau Medium" fontsize="11" fontcolor="#E94B50">● SEC   </run><run fontname="Tableau Medium" fontsize="11" fontcolor="#F28E00">● Big Ten   </run><run fontname="Tableau Medium" fontsize="11" fontcolor="#3678A8">● ACC</run><run fontname="Tableau Book" fontsize="11" fontcolor="#516577">      Each dot represents one program. Pearson r measures linear association.</run></formatted-text>
+          </zone>
+          <zone id="6" type-v2="text" x="1500" y="90000" w="97000" h="9500">
+            <formatted-text><run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Key takeaway: Funding correlates more strongly with roster talent (0.677) and recruiting (0.644) than winning percentage (0.384).</run><run fontname="Tableau Book" fontsize="10" fontcolor="#516577">
+Talent scores come from CollegeFootballData; recruiting scores come from CFBTrack. These associations do not establish causation.</run></formatted-text>
+          </zone>
         </zone>
       </zones>
 
