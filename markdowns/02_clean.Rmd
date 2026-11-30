@@ -204,11 +204,25 @@ Roster talent represents the whole roster; recruiting rank represents the
 incoming class. Neither is a substitute for actual spending.
 
 ```{r talent}
-talent_raw <- require_columns(talent_raw, c("school", "talent"), "Roster talent")
+# CFBD v2 returns team; older responses may use school.
+talent_name_col <- if ("team" %in% names(talent_raw)) {
+  "team"
+} else if ("school" %in% names(talent_raw)) {
+  "school"
+} else {
+  stop("Roster talent: no team or school column. Available columns: ",
+       paste(names(talent_raw), collapse = ", "))
+}
+talent_raw <- require_columns(talent_raw, c(talent_name_col, "talent"), "Roster talent")
+if ("year" %in% names(talent_raw)) {
+  talent_raw <- talent_raw |> filter(year == 2025L)
+}
 talent_clean <- talent_raw |>
-  transmute(team_id = match_team(school), school_label = school,
+  transmute(team_id = match_team(as.character(.data[[talent_name_col]])),
+            school_label = as.character(.data[[talent_name_col]]),
             season = 2025L, team_talent = as.numeric(talent)) |>
   distinct()
+glimpse(talent_clean)
 ```
 
 ```{r recruiting}
