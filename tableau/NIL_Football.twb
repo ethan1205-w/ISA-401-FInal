@@ -513,7 +513,6 @@
                 <format attr="mark-labels-show" value="true" />
                 <format attr="font-size" value="32" />
                 <format attr="font-weight" value="bold" />
-                <format attr="font-color" value="#17364D" />
                 <format attr="text-align" value="center" />
                 <format attr="vertical-align" value="middle" />
               </style-rule>
@@ -562,7 +561,6 @@
                 <format attr="mark-labels-show" value="true" />
                 <format attr="font-size" value="32" />
                 <format attr="font-weight" value="bold" />
-                <format attr="font-color" value="#17364D" />
                 <format attr="text-align" value="center" />
                 <format attr="vertical-align" value="middle" />
               </style-rule>
@@ -611,7 +609,6 @@
                 <format attr="mark-labels-show" value="true" />
                 <format attr="font-size" value="32" />
                 <format attr="font-weight" value="bold" />
-                <format attr="font-color" value="#17364D" />
                 <format attr="text-align" value="center" />
                 <format attr="vertical-align" value="middle" />
               </style-rule>
