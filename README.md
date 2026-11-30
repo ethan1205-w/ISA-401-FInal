@@ -151,18 +151,3 @@ All four dataset-level checks passed: 25 rows, complete funding ranks, preserved
 ## Limitations
 
 The funding variable is a proxy for estimated collective funding potential, not actual NIL expenditures, direct revenue sharing, or individual athlete valuations. The 25-program sample is selected on funding rank and does not represent all FBS programs or entire conferences. The analysis covers one completed season, with 2024 as context only. Coaching, schedule strength and other omitted factors can influence performance. Efficiency ratios are descriptive, not financial returns or evidence of incremental wins. The source estimates and season records require independent verification before final publication.
-
-## Final Submission Checklist
-
-- [x] Public team repository created from course template
-- [x] R acquisition, cleaning, merge and validation notebooks
-- [x] Three real-world sources and two acquisition methods in the supplied run
-- [x] Validation table and descriptive summaries
-- [ ] Verify historical source estimates and season records
-- [ ] Confirm individual contributions and add both portfolio project links
-- [ ] Record R/package versions
-- [x] Complete Tableau Story with team names and Team 20 on first story point; publish to Tableau Public (team-reported; public rendering still to be checked)
-- [ ] Record 8–12 minute technical presentation and add unlisted YouTube link
-- [ ] Each member updates portfolio project and Skills sections and business_intelligence README
-- [ ] Verify dashboard/video/repository links and submit repository URL to Canvas by December 4, 2026, 11:59 PM
-- [ ] Prepare 8–9 minute in-class presentation (Section B: December 9, 10:15 AM–12:15 PM, FSB 2050)
