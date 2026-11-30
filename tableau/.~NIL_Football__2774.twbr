@@ -1,0 +1,1644 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20263.26.1015.1742                               -->
+<workbook original-version='18.1' source-build='2026.3.0 (20263.26.1015.1742)' source-platform='mac' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <style>
+    <style-rule element='animation'>
+      <format attr='animation-on' value='ao-off' />
+    </style-rule>
+  </style>
+  <datasources>
+    <datasource caption='2025 Football' inline='true' name='textscan.nil2025' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='2025 Football' name='textscan.nil2025leaf'>
+            <connection class='textscan' directory='Data/Data' filename='football_final.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.nil2025leaf' name='football_final.csv' table='[football_final#csv]' type='table'>
+          <columns character-set='UTF-8' gridOrigin='A1' header='yes' locale='en_US' outcome='6' separator=','>
+            <column datatype='string' name='team_id' ordinal='0' />
+            <column datatype='string' name='team' ordinal='1' />
+            <column datatype='string' name='conference' ordinal='2' />
+            <column datatype='integer' name='season' ordinal='3' />
+            <column datatype='integer' name='funding_rank' ordinal='4' />
+            <column datatype='integer' name='estimated_collective_funding' ordinal='5' />
+            <column datatype='real' name='funding_millions' ordinal='6' />
+            <column datatype='string' name='spending_type' ordinal='7' />
+            <column datatype='string' name='spending_source' ordinal='8' />
+            <column datatype='integer' name='games_played' ordinal='9' />
+            <column datatype='integer' name='wins' ordinal='10' />
+            <column datatype='integer' name='losses' ordinal='11' />
+            <column datatype='integer' name='ties' ordinal='12' />
+            <column datatype='real' name='win_pct' ordinal='13' />
+            <column datatype='real' name='prior_win_pct' ordinal='14' />
+            <column datatype='real' name='win_pct_change' ordinal='15' />
+            <column datatype='integer' name='prior_wins' ordinal='16' />
+            <column datatype='integer' name='prior_losses' ordinal='17' />
+            <column datatype='integer' name='prior_games_played' ordinal='18' />
+            <column datatype='integer' name='win_change' ordinal='19' />
+            <column datatype='real' name='points_per_game' ordinal='20' />
+            <column datatype='real' name='points_allowed_per_game' ordinal='21' />
+            <column datatype='real' name='point_differential' ordinal='22' />
+            <column datatype='real' name='team_talent' ordinal='23' />
+            <column datatype='integer' name='recruiting_rank' ordinal='24' />
+            <column datatype='real' name='recruiting_score' ordinal='25' />
+            <column datatype='integer' name='recruits' ordinal='26' />
+            <column datatype='real' name='cost_per_win' ordinal='27' />
+            <column datatype='real' name='wins_per_million' ordinal='28' />
+            <column datatype='integer' name='performance_rank' ordinal='29' />
+            <column datatype='integer' name='funding_rank_minus_performance_rank' ordinal='30' />
+            <column datatype='string' name='school_label' ordinal='31' />
+            <column datatype='string' name='mascot' ordinal='32' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='outcome'>&quot;6&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>team_id</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[team_id]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>team_id</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>team</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[team]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>team</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>conference</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[conference]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>conference</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>season</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[season]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>season</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>funding_rank</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[funding_rank]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>funding_rank</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>estimated_collective_funding</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[estimated_collective_funding]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>estimated_collective_funding</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>funding_millions</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[funding_millions]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>funding_millions</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>spending_type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[spending_type]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>spending_type</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>spending_source</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[spending_source]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>spending_source</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>games_played</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[games_played]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>games_played</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>wins</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[wins]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>wins</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>losses</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[losses]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>losses</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ties</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[ties]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>ties</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>win_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[win_pct]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>win_pct</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>prior_win_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[prior_win_pct]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>prior_win_pct</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>win_pct_change</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[win_pct_change]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>win_pct_change</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>prior_wins</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[prior_wins]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>prior_wins</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>prior_losses</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[prior_losses]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>prior_losses</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>prior_games_played</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[prior_games_played]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>prior_games_played</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>win_change</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[win_change]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>win_change</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>points_per_game</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[points_per_game]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>points_per_game</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>points_allowed_per_game</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[points_allowed_per_game]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>points_allowed_per_game</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>point_differential</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[point_differential]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>point_differential</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>team_talent</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[team_talent]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>team_talent</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>recruiting_rank</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[recruiting_rank]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>recruiting_rank</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>recruiting_score</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[recruiting_score]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>recruiting_score</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>recruits</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[recruits]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>recruits</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>cost_per_win</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[cost_per_win]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>cost_per_win</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>wins_per_million</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[wins_per_million]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>wins_per_million</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>performance_rank</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[performance_rank]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>performance_rank</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>funding_rank_minus_performance_rank</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[funding_rank_minus_performance_rank]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>funding_rank_minus_performance_rank</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>school_label</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[school_label]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>school_label</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>mascot</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[mascot]</local-name>
+            <parent-name>[football_final.csv]</parent-name>
+            <remote-alias>mascot</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[Migrated Data]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Migrated Data' datatype='table' name='[__tableau_internal_object_id__].[Migrated Data]' role='measure' type='quantitative' />
+      <column caption='Conference' datatype='string' name='[conference]' role='dimension' type='nominal' />
+      <column caption='Cost Per Win' datatype='real' name='[cost_per_win]' role='measure' type='quantitative' />
+      <column caption='Estimated Collective Funding' datatype='integer' name='[estimated_collective_funding]' role='measure' type='quantitative' />
+      <column caption='Estimated Collective Funding ($M)' datatype='real' name='[funding_millions]' role='measure' type='quantitative' />
+      <column caption='Funding Rank' datatype='integer' name='[funding_rank]' role='measure' type='quantitative' />
+      <column caption='Funding Rank Minus Performance Rank' datatype='integer' name='[funding_rank_minus_performance_rank]' role='measure' type='quantitative' />
+      <column caption='Games Played' datatype='integer' name='[games_played]' role='measure' type='quantitative' />
+      <column caption='Losses' datatype='integer' name='[losses]' role='measure' type='quantitative' />
+      <column caption='Mascot' datatype='string' name='[mascot]' role='dimension' type='nominal' />
+      <column caption='Performance Rank' datatype='integer' name='[performance_rank]' role='measure' type='quantitative' />
+      <column caption='Point Differential' datatype='real' name='[point_differential]' role='measure' type='quantitative' />
+      <column caption='Points Allowed Per Game' datatype='real' name='[points_allowed_per_game]' role='measure' type='quantitative' />
+      <column caption='Points Per Game' datatype='real' name='[points_per_game]' role='measure' type='quantitative' />
+      <column caption='Prior Games Played' datatype='integer' name='[prior_games_played]' role='measure' type='quantitative' />
+      <column caption='Prior Losses' datatype='integer' name='[prior_losses]' role='measure' type='quantitative' />
+      <column caption='Prior Win Pct' datatype='real' default-format='p0.0%' name='[prior_win_pct]' role='measure' type='quantitative' />
+      <column caption='Prior Wins' datatype='integer' name='[prior_wins]' role='measure' type='quantitative' />
+      <column caption='Recruiting Rank' datatype='integer' name='[recruiting_rank]' role='measure' type='quantitative' />
+      <column caption='Recruiting Score' datatype='real' name='[recruiting_score]' role='measure' type='quantitative' />
+      <column caption='Recruits' datatype='integer' name='[recruits]' role='measure' type='quantitative' />
+      <column caption='School Label' datatype='string' name='[school_label]' role='dimension' type='nominal' />
+      <column caption='Season' datatype='integer' name='[season]' role='dimension' type='ordinal' />
+      <column caption='Spending Source' datatype='string' name='[spending_source]' role='dimension' type='nominal' />
+      <column caption='Spending Type' datatype='string' name='[spending_type]' role='dimension' type='nominal' />
+      <column caption='Team' datatype='string' name='[team]' role='dimension' type='nominal' />
+      <column caption='Team Id' datatype='string' name='[team_id]' role='dimension' type='nominal' />
+      <column caption='Team Talent' datatype='real' name='[team_talent]' role='measure' type='quantitative' />
+      <column caption='Ties' datatype='integer' name='[ties]' role='measure' type='quantitative' />
+      <column caption='Win Change' datatype='integer' name='[win_change]' role='measure' type='quantitative' />
+      <column caption='2025 Winning Percentage' datatype='real' default-format='p0.0%' name='[win_pct]' role='measure' type='quantitative' />
+      <column caption='Win Pct Change' datatype='real' default-format='p0.0%' name='[win_pct_change]' role='measure' type='quantitative' />
+      <column caption='Wins' datatype='integer' name='[wins]' role='measure' type='quantitative' />
+      <column caption='Wins Per Million' datatype='real' name='[wins_per_million]' role='measure' type='quantitative' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='Migrated Data' id='Migrated Data'>
+            <properties context=''>
+              <relation connection='textscan.nil2025leaf' name='football_final.csv' table='[football_final#csv]' type='table'>
+                <columns character-set='UTF-8' gridOrigin='A1' header='yes' locale='en_US' outcome='6' separator=','>
+                  <column datatype='string' name='team_id' ordinal='0' />
+                  <column datatype='string' name='team' ordinal='1' />
+                  <column datatype='string' name='conference' ordinal='2' />
+                  <column datatype='integer' name='season' ordinal='3' />
+                  <column datatype='integer' name='funding_rank' ordinal='4' />
+                  <column datatype='integer' name='estimated_collective_funding' ordinal='5' />
+                  <column datatype='real' name='funding_millions' ordinal='6' />
+                  <column datatype='string' name='spending_type' ordinal='7' />
+                  <column datatype='string' name='spending_source' ordinal='8' />
+                  <column datatype='integer' name='games_played' ordinal='9' />
+                  <column datatype='integer' name='wins' ordinal='10' />
+                  <column datatype='integer' name='losses' ordinal='11' />
+                  <column datatype='integer' name='ties' ordinal='12' />
+                  <column datatype='real' name='win_pct' ordinal='13' />
+                  <column datatype='real' name='prior_win_pct' ordinal='14' />
+                  <column datatype='real' name='win_pct_change' ordinal='15' />
+                  <column datatype='integer' name='prior_wins' ordinal='16' />
+                  <column datatype='integer' name='prior_losses' ordinal='17' />
+                  <column datatype='integer' name='prior_games_played' ordinal='18' />
+                  <column datatype='integer' name='win_change' ordinal='19' />
+                  <column datatype='real' name='points_per_game' ordinal='20' />
+                  <column datatype='real' name='points_allowed_per_game' ordinal='21' />
+                  <column datatype='real' name='point_differential' ordinal='22' />
+                  <column datatype='real' name='team_talent' ordinal='23' />
+                  <column datatype='integer' name='recruiting_rank' ordinal='24' />
+                  <column datatype='real' name='recruiting_score' ordinal='25' />
+                  <column datatype='integer' name='recruits' ordinal='26' />
+                  <column datatype='real' name='cost_per_win' ordinal='27' />
+                  <column datatype='real' name='wins_per_million' ordinal='28' />
+                  <column datatype='integer' name='performance_rank' ordinal='29' />
+                  <column datatype='integer' name='funding_rank_minus_performance_rank' ordinal='30' />
+                  <column datatype='string' name='school_label' ordinal='31' />
+                  <column datatype='string' name='mascot' ordinal='32' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Average funding ($M)'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='13'>Average Estimated Funding ($M)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='2025 Football' name='textscan.nil2025' />
+          </datasources>
+          <datasource-dependencies datasource='textscan.nil2025'>
+            <column-instance column='[funding_millions]' derivation='Avg' name='[avg:funding_millions:qk]' pivot='key' type='quantitative' />
+            <column caption='Estimated Collective Funding ($M)' datatype='real' name='[funding_millions]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Tableau Book' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[textscan.nil2025].[avg:funding_millions:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='font-size' value='32' />
+                <format attr='font-weight' value='bold' />
+                <format attr='text-align' value='center' />
+                <format attr='vertical-align' value='middle' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{A12353B7-EADE-43D8-B60E-7E531259779B}' />
+    </worksheet>
+    <worksheet name='Average funding by conference'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='13'>Average funding by conference</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='2025 Football' name='textscan.nil2025' />
+          </datasources>
+          <datasource-dependencies datasource='textscan.nil2025'>
+            <column-instance column='[funding_millions]' derivation='Avg' name='[avg:funding_millions:qk]' pivot='key' type='quantitative' />
+            <column caption='Conference' datatype='string' name='[conference]' role='dimension' type='nominal' />
+            <column caption='Estimated Collective Funding ($M)' datatype='real' name='[funding_millions]' role='measure' type='quantitative' />
+            <column-instance column='[conference]' derivation='None' name='[none:conference:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Tableau Book' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[textscan.nil2025].[none:conference:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[none:conference:nk]</rows>
+        <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
+      </table>
+      <simple-id uuid='{F0BE71CB-A7D4-4B06-81AF-777139895293}' />
+    </worksheet>
+    <worksheet name='Average win rate'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='13'>Average Winning Percentage</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='2025 Football' name='textscan.nil2025' />
+          </datasources>
+          <datasource-dependencies datasource='textscan.nil2025'>
+            <column-instance column='[win_pct]' derivation='Avg' name='[avg:win_pct:qk]' pivot='key' type='quantitative' />
+            <column caption='2025 Winning Percentage' datatype='real' default-format='p0.0%' name='[win_pct]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Tableau Book' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[textscan.nil2025].[avg:win_pct:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='font-size' value='32' />
+                <format attr='font-weight' value='bold' />
+                <format attr='text-align' value='center' />
+                <format attr='vertical-align' value='middle' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{E1E0CB90-0B6D-4C25-B727-2BC71E0F7B25}' />
+    </worksheet>
+    <worksheet name='Average win rate by conference'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='13'>Average win rate by conference</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='2025 Football' name='textscan.nil2025' />
+          </datasources>
+          <datasource-dependencies datasource='textscan.nil2025'>
+            <column-instance column='[win_pct]' derivation='Avg' name='[avg:win_pct:qk]' pivot='key' type='quantitative' />
+            <column caption='Conference' datatype='string' name='[conference]' role='dimension' type='nominal' />
+            <column-instance column='[conference]' derivation='None' name='[none:conference:nk]' pivot='key' type='nominal' />
+            <column caption='2025 Winning Percentage' datatype='real' default-format='p0.0%' name='[win_pct]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Tableau Book' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[textscan.nil2025].[none:conference:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[none:conference:nk]</rows>
+        <cols>[textscan.nil2025].[avg:win_pct:qk]</cols>
+      </table>
+      <simple-id uuid='{C6B00FE0-8DD4-48F5-B059-1E5705CFBAA9}' />
+    </worksheet>
+    <worksheet name='Estimated funding by program'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='13'>Estimated funding by program</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='2025 Football' name='textscan.nil2025' />
+          </datasources>
+          <datasource-dependencies datasource='textscan.nil2025'>
+            <column caption='Conference' datatype='string' name='[conference]' role='dimension' type='nominal' />
+            <column caption='Estimated Collective Funding ($M)' datatype='real' name='[funding_millions]' role='measure' type='quantitative' />
+            <column-instance column='[conference]' derivation='None' name='[none:conference:nk]' pivot='key' type='nominal' />
+            <column-instance column='[team]' derivation='None' name='[none:team:nk]' pivot='key' type='nominal' />
+            <column-instance column='[funding_millions]' derivation='Sum' name='[sum:funding_millions:qk]' pivot='key' type='quantitative' />
+            <column caption='Team' datatype='string' name='[team]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[textscan.nil2025].[none:team:nk]' direction='DESC' is-on-innermost-dimension='true' measure-to-sort-by='[textscan.nil2025].[sum:funding_millions:qk]' shelf='rows' />
+          </shelf-sorts>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Tableau Book' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[textscan.nil2025].[none:conference:nk]' />
+              <text column='[textscan.nil2025].[sum:funding_millions:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[none:team:nk]</rows>
+        <cols>[textscan.nil2025].[sum:funding_millions:qk]</cols>
+      </table>
+      <simple-id uuid='{71D4F6C7-D42C-4049-802A-FC01FB766262}' />
+    </worksheet>
+    <worksheet name='Funding versus improvement'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='13'>Funding versus improvement</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='2025 Football' name='textscan.nil2025' />
+          </datasources>
+          <datasource-dependencies datasource='textscan.nil2025'>
+            <column-instance column='[funding_millions]' derivation='Avg' name='[avg:funding_millions:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[win_pct_change]' derivation='Avg' name='[avg:win_pct_change:qk]' pivot='key' type='quantitative' />
+            <column caption='Conference' datatype='string' name='[conference]' role='dimension' type='nominal' />
+            <column caption='Estimated Collective Funding ($M)' datatype='real' name='[funding_millions]' role='measure' type='quantitative' />
+            <column-instance column='[conference]' derivation='None' name='[none:conference:nk]' pivot='key' type='nominal' />
+            <column-instance column='[team]' derivation='None' name='[none:team:nk]' pivot='key' type='nominal' />
+            <column caption='Team' datatype='string' name='[team]' role='dimension' type='nominal' />
+            <column caption='Win Pct Change' datatype='real' default-format='p0.0%' name='[win_pct_change]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Tableau Book' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <color column='[textscan.nil2025].[none:conference:nk]' />
+              <lod column='[textscan.nil2025].[none:team:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[avg:win_pct_change:qk]</rows>
+        <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
+      </table>
+      <simple-id uuid='{20D6378A-9EE1-4F7A-BF85-7F793E81448B}' />
+    </worksheet>
+    <worksheet name='Funding versus recruiting score'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='13'>Funding versus recruiting score</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='2025 Football' name='textscan.nil2025' />
+          </datasources>
+          <datasource-dependencies datasource='textscan.nil2025'>
+            <column-instance column='[funding_millions]' derivation='Avg' name='[avg:funding_millions:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[recruiting_score]' derivation='Avg' name='[avg:recruiting_score:qk]' pivot='key' type='quantitative' />
+            <column caption='Conference' datatype='string' name='[conference]' role='dimension' type='nominal' />
+            <column caption='Estimated Collective Funding ($M)' datatype='real' name='[funding_millions]' role='measure' type='quantitative' />
+            <column-instance column='[conference]' derivation='None' name='[none:conference:nk]' pivot='key' type='nominal' />
+            <column-instance column='[team]' derivation='None' name='[none:team:nk]' pivot='key' type='nominal' />
+            <column caption='Recruiting Score' datatype='real' name='[recruiting_score]' role='measure' type='quantitative' />
+            <column caption='Team' datatype='string' name='[team]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Tableau Book' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <color column='[textscan.nil2025].[none:conference:nk]' />
+              <lod column='[textscan.nil2025].[none:team:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[avg:recruiting_score:qk]</rows>
+        <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
+      </table>
+      <simple-id uuid='{51E26B1C-A6A8-4422-807A-5B82E14D359C}' />
+    </worksheet>
+    <worksheet name='Funding versus roster talent'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='13'>Funding versus roster talent</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='2025 Football' name='textscan.nil2025' />
+          </datasources>
+          <datasource-dependencies datasource='textscan.nil2025'>
+            <column-instance column='[funding_millions]' derivation='Avg' name='[avg:funding_millions:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[team_talent]' derivation='Avg' name='[avg:team_talent:qk]' pivot='key' type='quantitative' />
+            <column caption='Conference' datatype='string' name='[conference]' role='dimension' type='nominal' />
+            <column caption='Estimated Collective Funding ($M)' datatype='real' name='[funding_millions]' role='measure' type='quantitative' />
+            <column-instance column='[conference]' derivation='None' name='[none:conference:nk]' pivot='key' type='nominal' />
+            <column-instance column='[team]' derivation='None' name='[none:team:nk]' pivot='key' type='nominal' />
+            <column caption='Team' datatype='string' name='[team]' role='dimension' type='nominal' />
+            <column caption='Team Talent' datatype='real' name='[team_talent]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Tableau Book' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <color column='[textscan.nil2025].[none:conference:nk]' />
+              <lod column='[textscan.nil2025].[none:team:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[avg:team_talent:qk]</rows>
+        <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
+      </table>
+      <simple-id uuid='{E8DC7A8C-1649-4270-9D06-EC9931928F90}' />
+    </worksheet>
+    <worksheet name='Funding versus winning'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='13'>Funding versus winning</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='2025 Football' name='textscan.nil2025' />
+          </datasources>
+          <datasource-dependencies datasource='textscan.nil2025'>
+            <column-instance column='[funding_millions]' derivation='Avg' name='[avg:funding_millions:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[win_pct]' derivation='Avg' name='[avg:win_pct:qk]' pivot='key' type='quantitative' />
+            <column caption='Conference' datatype='string' name='[conference]' role='dimension' type='nominal' />
+            <column caption='Estimated Collective Funding ($M)' datatype='real' name='[funding_millions]' role='measure' type='quantitative' />
+            <column-instance column='[conference]' derivation='None' name='[none:conference:nk]' pivot='key' type='nominal' />
+            <column-instance column='[team]' derivation='None' name='[none:team:nk]' pivot='key' type='nominal' />
+            <column caption='Team' datatype='string' name='[team]' role='dimension' type='nominal' />
+            <column caption='2025 Winning Percentage' datatype='real' default-format='p0.0%' name='[win_pct]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Tableau Book' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <color column='[textscan.nil2025].[none:conference:nk]' />
+              <lod column='[textscan.nil2025].[none:team:nk]' />
+            </encodings>
+            <trendline enable-confidence-bands='false' enable-instant-analytics='true' enabled='true' exclude-color='true' exclude-intercept='false' fit='linear' />
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[avg:win_pct:qk]</rows>
+        <cols>[textscan.nil2025].[avg:funding_millions:qk]</cols>
+      </table>
+      <simple-id uuid='{0790154D-698A-4FE6-B97C-6C030FAF9EE6}' />
+    </worksheet>
+    <worksheet name='Performance relative to funding rank'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='13'>Performance relative to funding rank</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='2025 Football' name='textscan.nil2025' />
+          </datasources>
+          <datasource-dependencies datasource='textscan.nil2025'>
+            <column-instance column='[funding_rank_minus_performance_rank]' derivation='Avg' name='[avg:funding_rank_minus_performance_rank:qk]' pivot='key' type='quantitative' />
+            <column caption='Conference' datatype='string' name='[conference]' role='dimension' type='nominal' />
+            <column caption='Funding Rank Minus Performance Rank' datatype='integer' name='[funding_rank_minus_performance_rank]' role='measure' type='quantitative' />
+            <column-instance column='[conference]' derivation='None' name='[none:conference:nk]' pivot='key' type='nominal' />
+            <column-instance column='[team]' derivation='None' name='[none:team:nk]' pivot='key' type='nominal' />
+            <column caption='Team' datatype='string' name='[team]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Tableau Book' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[textscan.nil2025].[none:conference:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[none:team:nk]</rows>
+        <cols>[textscan.nil2025].[avg:funding_rank_minus_performance_rank:qk]</cols>
+      </table>
+      <simple-id uuid='{2026F4AB-41B2-4879-B0AC-DCCC4945676A}' />
+    </worksheet>
+    <worksheet name='Total funding ($M)'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='13'>Total Estimated Funding ($M)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='2025 Football' name='textscan.nil2025' />
+          </datasources>
+          <datasource-dependencies datasource='textscan.nil2025'>
+            <column caption='Estimated Collective Funding ($M)' datatype='real' name='[funding_millions]' role='measure' type='quantitative' />
+            <column-instance column='[funding_millions]' derivation='Sum' name='[sum:funding_millions:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Tableau Book' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[textscan.nil2025].[sum:funding_millions:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='font-size' value='32' />
+                <format attr='font-weight' value='bold' />
+                <format attr='text-align' value='center' />
+                <format attr='vertical-align' value='middle' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{90841920-F2A2-4562-A3C1-BBB1AB62DF76}' />
+    </worksheet>
+    <worksheet name='Wins per million by program'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='13'>Wins per million by program</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='2025 Football' name='textscan.nil2025' />
+          </datasources>
+          <datasource-dependencies datasource='textscan.nil2025'>
+            <column-instance column='[wins_per_million]' derivation='Avg' name='[avg:wins_per_million:qk]' pivot='key' type='quantitative' />
+            <column caption='Conference' datatype='string' name='[conference]' role='dimension' type='nominal' />
+            <column-instance column='[conference]' derivation='None' name='[none:conference:nk]' pivot='key' type='nominal' />
+            <column-instance column='[team]' derivation='None' name='[none:team:nk]' pivot='key' type='nominal' />
+            <column caption='Team' datatype='string' name='[team]' role='dimension' type='nominal' />
+            <column caption='Wins Per Million' datatype='real' name='[wins_per_million]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='font-family' value='Tableau Book' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[textscan.nil2025].[none:conference:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[textscan.nil2025].[none:team:nk]</rows>
+        <cols>[textscan.nil2025].[avg:wins_per_million:qk]</cols>
+      </table>
+      <simple-id uuid='{49A78AE1-3316-49FB-ADF7-06155A0CFB55}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='01 | Does money buy wins?'>
+      <style />
+      <size maxheight='900' maxwidth='1300' minheight='900' minwidth='1300' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='12690' id='2' type-v2='text' w='100000' x='0' y='0'>
+            <formatted-text>
+              <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='23'>Does Money Buy Wins?&#10;</run>
+              <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='15'>The Economics of NIL in College Football
+</run>
+              <run fontcolor='#516577' fontname='Tableau Book' fontsize='11'>ISA 401 • Fall 2026 • Team 20 • Ethan Williams and Ryan Chaney | 25 selected programs, 2025</run>
+            </formatted-text>
+          </zone>
+          <zone h='60914' id='3' name='Estimated funding by program' w='48453' x='0' y='29441' />
+          <zone h='60914' id='4' name='Funding versus winning' w='50001' x='49999' y='29441' />
+          <zone h='10660' id='5' name='Total funding ($M)' w='31958' x='0' y='13705' />
+          <zone h='10660' id='6' name='Average funding ($M)' w='31959' x='34020' y='13705' />
+          <zone h='10660' id='7' name='Average win rate' w='31959' x='68041' y='13705' />
+          <zone h='3554' id='8' type-v2='text' w='100000' x='0' y='25380'>
+            <formatted-text>
+              <run fontcolor='#e94b50' fontname='Tableau Medium' fontsize='11'>● SEC   </run>
+              <run fontcolor='#f28e00' fontname='Tableau Medium' fontsize='11'>● Big Ten   </run>
+              <run fontcolor='#3678a8' fontname='Tableau Medium' fontsize='11'>● ACC</run>
+            </formatted-text>
+          </zone>
+          <zone h='8630' id='9' type-v2='text' w='100000' x='0' y='91370'>
+            <formatted-text>
+              <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='13'>Key takeaway: Funding alone explains approximately 15% of the variation in winning percentage (r = 0.384).</run>
+              <run fontcolor='#516577' fontname='Tableau Book' fontsize='10'> 
+Estimated collective funding potential, not actual NIL expenditures. Selected sample of 25 programs; association is not causation.</run>
+            </formatted-text>
+          </zone>
+        </zone>
+      </zones>
+      <simple-id uuid='{1C20416E-C877-46D8-A7BA-73749C9EE663}' />
+    </dashboard>
+    <dashboard name='02 | Funding efficiency'>
+      <style />
+      <size maxheight='900' maxwidth='1300' minheight='900' minwidth='1300' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='11000' id='2' type-v2='text' w='97000' x='1500' y='1000'>
+            <formatted-text>
+              <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='23'>02 | Funding efficiency&#10;</run>
+              <run fontcolor='#516577' fontname='Tableau Book' fontsize='11'>Estimated funding potential is not actual spending. Ratios are descriptive, not financial returns.</run>
+            </formatted-text>
+          </zone>
+          <zone h='85000' id='3' name='Wins per million by program' w='48500' x='1500' y='13000' />
+          <zone h='85000' id='4' name='Performance relative to funding rank' w='47000' x='51500' y='13000' />
+        </zone>
+      </zones>
+      <simple-id uuid='{C34800BC-D92F-46F2-A380-268F9223D6FD}' />
+    </dashboard>
+    <dashboard name='03 | Conference comparison'>
+      <style />
+      <size maxheight='900' maxwidth='1300' minheight='900' minwidth='1300' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='11000' id='2' type-v2='text' w='97000' x='1500' y='1000'>
+            <formatted-text>
+              <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='23'>03 | Conference comparison&#10;</run>
+              <run fontcolor='#516577' fontname='Tableau Book' fontsize='11'>Only the sampled teams: SEC 12, Big Ten 9, ACC 4.</run>
+            </formatted-text>
+          </zone>
+          <zone h='80000' id='3' name='Average funding by conference' w='48000' x='1500' y='15000' />
+          <zone h='80000' id='4' name='Average win rate by conference' w='47500' x='51000' y='15000' />
+        </zone>
+      </zones>
+      <simple-id uuid='{8EEA7E90-951E-461D-8A4F-9AF4449BCDE5}' />
+    </dashboard>
+    <dashboard name='04 | Funding and talent'>
+      <style />
+      <size maxheight='900' maxwidth='1300' minheight='900' minwidth='1300' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='11000' id='2' type-v2='text' w='97000' x='1500' y='1000'>
+            <formatted-text>
+              <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='23'>04 | Funding and talent&#10;</run>
+              <run fontcolor='#516577' fontname='Tableau Book' fontsize='11'>Pearson r: roster talent 0.677; recruiting score 0.644. Associations do not establish causation.</run>
+            </formatted-text>
+          </zone>
+          <zone h='80000' id='3' name='Funding versus roster talent' w='48000' x='1500' y='15000' />
+          <zone h='80000' id='4' name='Funding versus recruiting score' w='47500' x='51000' y='15000' />
+        </zone>
+      </zones>
+      <simple-id uuid='{BA07C673-92F2-4938-A613-F047FEDF265E}' />
+    </dashboard>
+    <dashboard name='05 | Does funding predict improvement?'>
+      <style />
+      <size maxheight='900' maxwidth='1300' minheight='900' minwidth='1300' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='11000' id='2' type-v2='text' w='97000' x='1500' y='1000'>
+            <formatted-text>
+              <run fontcolor='#17364d' fontname='Tableau Medium' fontsize='23'>05 | Does funding predict improvement?
+</run>
+              <run fontcolor='#516577' fontname='Tableau Book' fontsize='11'>Pearson r: year-over-year win percentage change 0.093. Selected sample; not actual NIL payments.</run>
+            </formatted-text>
+          </zone>
+          <zone h='80000' id='3' name='Funding versus improvement' w='97000' x='1500' y='15000' />
+        </zone>
+      </zones>
+      <simple-id uuid='{273D72A4-0C56-45F1-B79F-07164CE57609}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name='Estimated funding by program'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{0E6A3F22-A81C-45F0-84F5-66E039C1B042}' />
+    </window>
+    <window class='worksheet' maximized='true' name='Funding versus winning'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{DF2237DD-01C4-4E8B-BE36-DDEA536631EF}' />
+    </window>
+    <window class='worksheet' name='Wins per million by program'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{B49C59C8-02C4-4D75-A312-6AF1CE9DC0CB}' />
+    </window>
+    <window class='worksheet' name='Average funding by conference'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{ADB4401B-3085-4C90-9CA6-3451E1D02EE1}' />
+    </window>
+    <window class='worksheet' name='Average win rate by conference'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{FD60EC7F-197A-48B4-9008-DBD9A4AACB24}' />
+    </window>
+    <window class='worksheet' name='Funding versus roster talent'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{D814EC65-AAF1-4EA2-A597-EC0D280A9F8A}' />
+    </window>
+    <window class='worksheet' name='Funding versus recruiting score'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{5F0B0A26-16EE-4067-97FB-134F6362724F}' />
+    </window>
+    <window class='worksheet' name='Funding versus improvement'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{4157CDA0-AF97-4C23-ACD7-5B0EA25C9E2B}' />
+    </window>
+    <window class='worksheet' name='Performance relative to funding rank'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{4C5DCB53-0D62-423E-B014-E5B460FD305E}' />
+    </window>
+    <window class='worksheet' name='Total funding ($M)'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{455509D3-86FE-4F95-A3D1-38E1C96A1B31}' />
+    </window>
+    <window class='worksheet' name='Average funding ($M)'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{738EE31B-AF0B-449E-8A5D-001A8B5FC5FA}' />
+    </window>
+    <window class='worksheet' name='Average win rate'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{1D8C2ED4-5B8B-4AD0-93ED-7BDD5738712B}' />
+    </window>
+    <window class='dashboard' name='01 | Does money buy wins?'>
+      <viewpoints>
+        <viewpoint name='Average funding ($M)'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Average win rate'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Estimated funding by program'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Funding versus winning'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Total funding ($M)'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{08994D1A-C258-4A53-8688-07A01442CE1A}' />
+    </window>
+    <window class='dashboard' name='02 | Funding efficiency'>
+      <viewpoints>
+        <viewpoint name='Performance relative to funding rank'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Wins per million by program'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{C1FC2809-8EB9-44BC-811D-F6532BAFB33E}' />
+    </window>
+    <window class='dashboard' name='03 | Conference comparison'>
+      <viewpoints>
+        <viewpoint name='Average funding by conference'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Average win rate by conference'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{82B77BD8-5AE5-4039-99AB-82B8D2BAD909}' />
+    </window>
+    <window class='dashboard' name='04 | Funding and talent'>
+      <viewpoints>
+        <viewpoint name='Funding versus recruiting score'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Funding versus roster talent'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{B5DFC4C8-84D4-4880-84A5-216704383385}' />
+    </window>
+    <window class='dashboard' name='05 | Does funding predict improvement?'>
+      <viewpoints>
+        <viewpoint name='Funding versus improvement'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{13A77674-6EAD-4CE9-9874-06D7D6B66619}' />
+    </window>
+  </windows>
+</workbook>
