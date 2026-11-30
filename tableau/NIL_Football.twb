@@ -218,7 +218,7 @@
       <layout-options>
         <title>
           <formatted-text>
-            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Average funding by conference</run>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Average estimated funding per team ($M)</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -248,7 +248,9 @@
             <mark class="Bar" />
             <encodings>
               <color column="[textscan.nil2025].[none:conference:nk]" />
+              <text column="[textscan.nil2025].[avg:funding_millions:qk]" />
             </encodings>
+            <style><style-rule element="mark"><format attr="mark-labels-show" value="true" /></style-rule></style>
           </pane>
         </panes>
         <rows>[textscan.nil2025].[none:conference:nk]</rows>
@@ -259,7 +261,7 @@
       <layout-options>
         <title>
           <formatted-text>
-            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Average win rate by conference</run>
+            <run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Average 2025 winning percentage</run>
           </formatted-text>
         </title>
       </layout-options>
@@ -289,7 +291,9 @@
             <mark class="Bar" />
             <encodings>
               <color column="[textscan.nil2025].[none:conference:nk]" />
+              <text column="[textscan.nil2025].[avg:win_pct:qk]" />
             </encodings>
+            <style><style-rule element="mark"><format attr="mark-labels-show" value="true" /></style-rule></style>
           </pane>
         </panes>
         <rows>[textscan.nil2025].[none:conference:nk]</rows>
@@ -690,13 +694,20 @@ Estimated collective funding potential, not actual spending. Ratios are descript
         <zone id="1" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
           <zone id="2" type-v2="text" x="1500" y="1000" w="97000" h="11000">
             <formatted-text>
-              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">03 | Conference comparison
+              <run fontname="Tableau Medium" fontsize="23" fontcolor="#17364D">Does Higher Conference Funding Mean More Wins?
 </run>
-              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">Only the sampled teams: SEC 12, Big Ten 9, ACC 4.</run>
+              <run fontname="Tableau Book" fontsize="11" fontcolor="#516577">Conference comparison | Average per sampled program, 2025</run>
             </formatted-text>
           </zone>
-          <zone id="3" name="Average funding by conference" x="1500" y="15000" w="48000" h="80000" />
-          <zone id="4" name="Average win rate by conference" x="51000" y="15000" w="47500" h="80000" />
+          <zone id="3" name="Average funding by conference" x="1500" y="18000" w="48000" h="71000" />
+          <zone id="4" name="Average win rate by conference" x="51000" y="18000" w="47500" h="71000" />
+          <zone id="5" type-v2="text" x="1500" y="12500" w="97000" h="4500">
+            <formatted-text><run fontname="Tableau Medium" fontsize="11" fontcolor="#E94B50">● SEC (12 teams)   </run><run fontname="Tableau Medium" fontsize="11" fontcolor="#F28E00">● Big Ten (9 teams)   </run><run fontname="Tableau Medium" fontsize="11" fontcolor="#3678A8">● ACC (4 teams)</run></formatted-text>
+          </zone>
+          <zone id="6" type-v2="text" x="1500" y="90000" w="97000" h="9500">
+            <formatted-text><run fontname="Tableau Medium" fontsize="13" fontcolor="#17364D">Key takeaway: The SEC has the highest average estimated funding ($14.97M), but the Big Ten leads in average winning percentage (72.2% vs. 59.7%).</run><run fontname="Tableau Book" fontsize="10" fontcolor="#516577">
+These averages describe the 25 selected programs only, not entire conferences. Funding estimates are not actual NIL expenditures.</run></formatted-text>
+          </zone>
         </zone>
       </zones>
 
