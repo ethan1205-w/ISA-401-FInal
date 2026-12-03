@@ -3,8 +3,6 @@
 ISA 401 Final Project | Fall 2026 | Team 20 | Section B  
 Miami University — Farmer School of Business
 
-**Status:** R data pipeline completed and programmed validation passed. Tableau Story published to Tableau Public (link supplied by the team); recorded presentation and Ryan's individual portfolio entry remain to be finalized. Source verification remains pending.
-
 ## Submission
 
 | Item | Link |
