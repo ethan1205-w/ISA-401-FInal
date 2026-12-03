@@ -3,7 +3,7 @@
 ISA 401 Final Project | Fall 2026 | Team 20 | Section B  
 Miami University — Farmer School of Business
 
-**Status:** R data pipeline completed and programmed validation passed. Tableau Story published to Tableau Public (link supplied by the team); recorded presentation and individual portfolio entries remain to be finalized. Source verification remains pending.
+**Status:** R data pipeline completed and programmed validation passed. Tableau Story published to Tableau Public (link supplied by the team); recorded presentation and Ryan's individual portfolio entry remain to be finalized. Source verification remains pending.
 
 ## Submission
 
@@ -18,7 +18,7 @@ Miami University — Farmer School of Business
 
 | Member | What I built | Portfolio project entry |
 |---|---|---|
-| Ethan Williams | [Confirm individual contributions] | [Add portfolio link] |
+| Ethan Williams | Ran and troubleshot the R data pipeline with AI assistance; assembled and formatted the Tableau Story, created the business-question introduction, and published the visualization | [The Price of Winning](https://ethan1205-w.github.io/portfolio/#the-price-of-winning) |
 | Ryan Chaney | [Confirm individual contributions] | [Add portfolio link] |
 
 Each member must add an individual project entry in their own words, link the repository and dashboard, and update their portfolio Skills section and business_intelligence README.
