@@ -19,7 +19,6 @@ Miami University — Farmer School of Business
 | Ethan Williams | Ran and troubleshot the R data pipeline with AI assistance; assembled and formatted the Tableau Story, created the business-question introduction, and published the visualization | [The Price of Winning](https://ethan1205-w.github.io/portfolio/#the-price-of-winning) |
 | Ryan Chaney | [Confirm individual contributions] | [Add portfolio link] |
 
-Each member must add an individual project entry in their own words, link the repository and dashboard, and update their portfolio Skills section and business_intelligence README.
 
 ## The Question
 
