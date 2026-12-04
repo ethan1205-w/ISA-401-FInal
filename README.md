@@ -17,7 +17,7 @@ Miami University — Farmer School of Business
 | Member | What I built | Portfolio project entry |
 |---|---|---|
 | Ethan Williams | Ran and troubleshot the R data pipeline with AI assistance; assembled and formatted the Tableau Story, created the business-question introduction, and published the visualization | [The Price of Winning](https://ethan1205-w.github.io/portfolio/#the-price-of-winning) |
-| Ryan Chaney | [Confirm individual contributions] | [Add portfolio link] |
+| Ryan Chaney | Assisted with the Tableau dashboard and created the technical presentation to communicate our team's analysis and findings. | [The Price of Winning](https://ryanachaney.github.io/portfolio/#nil-football) |
 
 
 ## The Question
