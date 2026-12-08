@@ -36,7 +36,7 @@ The financial variable measures estimated collective funding potential, not audi
 | CollegeFootballData | [API](https://collegefootballdata.com/) | API | Game, FBS team, or team-year roster talent record, depending on endpoint | [01](markdowns/01_acquire.Rmd) |
 | CFBTrack | [2025 recruiting rankings](https://cfbtrack.com/recruiting/rankings/2025) | Web scraping | School recruiting class | [01](markdowns/01_acquire.Rmd) |
 
-The supplied validation report records 25 NIL observations with acquisition_method = web_scraping. The script also contains a documented transcription fallback; if used on a future run, verify it against the original source and report the actual acquisition method. Financial estimates should be independently checked against the historical article before publication.
+The updated web scraping code successfully extracted all 25 NIL funding estimates from the original 247Sports article. All school names and funding values matched the original raw dataset. The hard-coded funding values are included only as a contingency if web scraping fails. No manually transcribed values were used during this verification. The acquisition_method column identifies whether the data was obtained through web scraping or manual transcription.
 
 ## Pipeline
 
@@ -52,10 +52,10 @@ Raw files are generated in data/raw/; cleaned, merged and validation outputs are
 ## How to Reproduce
 
 1. Clone the repository and open project.Rproj in RStudio.
-2. Install the packages used in the notebooks: tidyverse, rvest, httr2, janitor, jsonlite, rmarkdown and knitr. Record the exact R and package versions used by the team with sessionInfo() before final submission.
+2. Install the packages used in the notebooks: tidyverse, rvest, httr2, janitor, jsonlite, rmarkdown, knitr, and chromote. Google Chrome or a compatible Chromium browser is required for JavaScript-enabled web scraping.
 3. Obtain a [CollegeFootballData API key](https://collegefootballdata.com/key). In the project-root .Renviron file, set CFBD_API_KEY to your own key and restart RStudio. Never commit credentials.
 4. Knit the four R Markdown notebooks in numerical order, 01 through 04. Review the unmatched-school, duplicate-key, join and game-count audits.
-5. After validation and independent source checks, open tableau/NIL_Football.twbx (includes the data) or import data/processed/football_final.csv into Tableau. The unpackaged workbook uses tableau/Data/football_final.csv. Use the team-season file for the main visuals. Publish the completed Story to Tableau Public and add the link under Submission.
+5. After validation, open tableau/NIL_Football_Final.twbx (includes the data) or import data/processed/football_final.csv into Tableau. The unpackaged workbook uses tableau/Data/football_final.csv. Use the team-season file for the main visuals. The published Tableau Storyboard is linked under Submission.
 6. The source websites can change. If acquisition fails, review the diagnostic output rather than bypassing validation.
 
 ## The Final Dataset
@@ -147,4 +147,4 @@ All four dataset-level checks passed: 25 rows, complete funding ranks, preserved
 
 ## Limitations
 
-The funding variable is a proxy for estimated collective funding potential, not actual NIL expenditures, direct revenue sharing, or individual athlete valuations. The 25-program sample is selected on funding rank and does not represent all FBS programs or entire conferences. The analysis covers one completed season, with 2024 as context only. Coaching, schedule strength and other omitted factors can influence performance. Efficiency ratios are descriptive, not financial returns or evidence of incremental wins. The source estimates and season records require independent verification before final publication.
+The funding variable is a proxy for estimated collective funding potential, not actual NIL expenditures, direct revenue sharing, or individual athlete valuations. The 25-program sample is selected on funding rank and does not represent all FBS programs or entire conferences. The analysis covers one completed season, with 2024 as context only. Coaching, schedule strength and other omitted factors can influence performance. Efficiency ratios are descriptive, not financial returns or evidence of incremental wins.

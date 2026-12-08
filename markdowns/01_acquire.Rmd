@@ -31,6 +31,11 @@ One row is one ranked program's estimated collective funding potential for 2025.
 The article attributes the estimates to NIL-NCAA.com; these are not official NCAA
 payment records. Do not interpret them as verified football-only expenditures.
 The article is a historical snapshot and explicitly discusses uncertainty.
+The original web scraping method was updated to support JavaScript-rendered webpages. 
+On December 8, 2026, all 25 NIL funding estimates were successfully scraped from the 247Sports 
+article and matched the funding values in the original raw CSV. 
+No manually transcribed values were used during this verification. 
+The hard-coded funding values are included only as a fallback if web scraping fails.
 
 ```{r nil-collective}
 nil_url <- paste0(
@@ -38,14 +43,18 @@ nil_url <- paste0(
   "college-football-nil-collective-leaders-for-2025-",
   "ncaa-estimates-nations-top-25-spenders-241949240/"
 )
-nil_page <- tryCatch(read_html(nil_url), error = function(e) NULL)
-# Some ranked entries are grouped in one HTML paragraph with line breaks.
-# Search the full article text for each ranked entry instead of requiring
-# an entire HTML element to contain exactly one ranking.
-nil_text <- if (is.null(nil_page)) "" else nil_page |>
-  html_element("body") |>
-  html_text2() |>
-  str_replace_all("[\\p{Z}\\s]+", " ")
+# Retrieve the JavaScript-rendered article
+nil_text <- tryCatch({
+  nil_page <- rvest::read_html_live(nil_url)
+
+  nil_page |>
+    html_element("body") |>
+    html_text2() |>
+    str_replace_all("[\\p{Z}\\s]+", " ")
+}, error = function(e) {
+  message("Web scraping failed: ", conditionMessage(e))
+  ""
+})
 
 pattern <- regex(
   "(?<![0-9.])([1-9]|1[0-9]|2[0-5])[.]\\s+([A-Za-z][A-Za-z &.'’()-]{1,65}?)\\s*(?::|\\()\\s*\\$\\s*([0-9]+(?:[.][0-9]+)?)\\s*(?:million\\b|M\\b)\\s*\\)?",
@@ -72,7 +81,7 @@ if (nrow(nil_raw) != 25L || !identical(nil_raw$rank, 1:25)) {
   message("Live extraction incomplete. Missing ranks: ",
           paste(setdiff(1:25, nil_raw$rank), collapse = ", "))
   print(nil_raw)
-  message("Using verified article transcription; review against source URL.")
+  message("Using manually transcribed article values.")
   nil_raw <- tibble(
     rank = 1:25,
     school_label = c("Texas Longhorns", "Ohio State Buckeyes", "LSU Tigers",
@@ -91,13 +100,17 @@ if (nrow(nil_raw) != 25L || !identical(nil_raw$rank, 1:25)) {
     spending_type = "estimated_collective_funding_potential",
     source_url = nil_url,
     retrieved_date = as.character(Sys.Date()),
-    acquisition_method = "verified_article_transcription"
+    acquisition_method = "manual_article_transcription"
   )
 } else {
   nil_raw <- nil_raw |> mutate(acquisition_method = "web_scraping")
 }
 stopifnot(nrow(nil_raw) == 25L, identical(nil_raw$rank, 1:25))
 stopifnot(all(nil_raw$estimated_collective_funding > 0))
+
+# Report the acquisition method
+nil_raw |>
+  count(acquisition_method)
 write_csv(nil_raw, file.path(raw_dir, "nil_collective_2025.csv"))
 nil_raw
 ```
