@@ -12,3 +12,8 @@
 *_files/
 .DS_Store
 Thumbs.db
+
+# Tableau temporary and backup files
+.~*.twbr
+*.twbr
+tableau/backups/
