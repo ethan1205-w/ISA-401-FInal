@@ -7,7 +7,7 @@ Miami University — Farmer School of Business
 
 | Item | Link |
 |---|---|
-| Dashboard (Tableau Public) | [The Price of Winning — Tableau Public](https://public.tableau.com/app/profile/ethan.williams2180/viz/NIL_Football_Final/ThePriceofWinning) |
+| Dashboard (Tableau Public) | [The Price of Winning — Tableau Public](https://public.tableau.com/app/profile/ryan.chaney/viz/NIL_Football_Final_17967745387840/ThePriceofWinning) |
 | Recorded technical presentation (YouTube, unlisted) | [Watch technical presentation](https://youtu.be/T9lEc6v5SOc) |
 | Editable Tableau workbook (local copy) | [Final packaged Story workbook](tableau/NIL_Football_Final.twbx) · [Development workbook](tableau/NIL_Football.twb) |
 | This repository | [GitHub](https://github.com/ethan1205-w/ISA-401-FInal) |
